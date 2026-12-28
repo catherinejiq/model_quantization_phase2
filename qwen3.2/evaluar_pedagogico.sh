@@ -178,7 +178,7 @@ def leer_jsonl(p):
 fuentes = {}
 nube = proj / "evaluacion_calibracion.jsonl"
 if nube.exists():
-    fuentes["nube (Qwen3-VL-235B) [calibración, sin RAG]"] = (leer_jsonl(nube), None)
+    fuentes["nube (Qwen3-VL-235B) [calibración, prompt anterior, juez GPT-5; ver nube/ para gpt-5-mini]"] = (leer_jsonl(nube), None)
 carpetas = sorted(p for p in base.iterdir() if p.is_dir()) if base.exists() else []
 for carpeta in carpetas:
     for j in sorted(carpeta.glob("juez_*.jsonl")):

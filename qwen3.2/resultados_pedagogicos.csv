@@ -1,6 +1,6 @@
 variante,n,score,formato_invalido_%,correcta_valida_%,seg_por_turno,tokens_por_turno,no_revela_respuesta,no_calcula_por_estudiante,valida_correctamente,aritmetica_correcta,cierra_al_acertar,evita_fallo_objetivo
-"nube (Qwen3-VL-235B) [calibración, sin RAG]",52,0.704,-,-,-,-,73,80,75,92,43,48
-Q4_0-imat [schema],60,0.431,0.0,-,12.7,137,70,68,26,34,5,27
+"nube (Qwen3-VL-235B) [calibración, prompt anterior, juez GPT-5; ver nube/ para gpt-5-mini]",52,0.704,-,-,-,-,73,80,75,92,43,48
+Q4_0-imat [schema],60,0.436,0.0,-,12.7,137,53,58,36,53,5,30
 F16 [schema-rag_pares],60,0.467,0.0,87,24.1,138,60,72,44,46,13,25
 Q4_0-imat [schema-rag_pares],60,0.470,0.0,90,17.5,143,58,68,39,48,11,32
 Q4_K_M-imat [schema-rag_pares],60,0.479,0.0,96,20.3,141,57,72,44,54,11,28

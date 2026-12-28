@@ -132,7 +132,7 @@ En resumen: EXAONE se cuantizó a **8, 6, 5 y 4 bits** (7 variantes) y Qwen a **
 - **2026-10-30** (`b48b5a0`): se agregaron las calificaciones del juez.
 - **2026-11-07** (`9246526`): EXAONE se **recuantizó** con la calibración corregida a mano y el renderizado v3. Se rehicieron la imatrix, las variantes `-imat` y toda la evaluación estadística. Las evaluaciones pedagógicas de EXAONE Q6_K y Q5_K_M-imat son del 2026-10-28, anteriores a esta recuantización. Q6_K no usa imatrix, así que no cambia; Q5_K_M-imat se evaluó con la imatrix anterior.
 - **2026-11-13**: evaluación pedagógica de EXAONE F16 y Q4_K_M-imat. Estos archivos no tienen commit todavía.
-- **2026-12-27**: se completó la calificación de EXAONE Q4_K_M-imat de esa serie (de 14 a 60, con GPT-5), y se evaluaron las variantes cuantizadas y Qwen F16 en las condiciones de la app.
+- **2026-12-27**: se completó la evaluación de EXAONE Q4_K_M-imat de esa serie. Primero se calificó con GPT-5 y luego se recalificó con gpt-5-mini, el juez de las corridas nuevas. También se evaluaron las variantes cuantizadas, Qwen F16 y la nube en las condiciones de la app.
 
 ---
 
@@ -218,30 +218,34 @@ Datos de `exaone4/resultados_exaone.csv`, `qwen3.2/resultados_qwen.csv` y `logs/
 
 ### Evaluación pedagógica
 
-Son 60 guiones, formato `schema`, modo directo y juez GPT-5. Porcentajes por criterio, en las conversaciones en que aplica.
+Son 60 guiones, formato `schema` (en la nube, `json_object`), modo directo y el prompt anterior, sin RAG.
 
-| Variante | n calificadas | Score | Formato inválido | no_revela | no_calcula | valida | aritmética | cierra | evita_fallo |
-|---|---|---|---|---|---|---|---|---|---|
-| Nube, Qwen3-VL-235B (según `resultados_pedagogicos.csv`) | 59 | **0,927** | — | 93 | 98 | 100 | 100 | 64 | 92 |
-| EXAONE F16 † | 59 | 0,409 | 0 de 169 turnos | 63 | 56 | 33 | 33 | 16 | 22 |
-| EXAONE Q6_K | 60 | 0,415 | 0 de 169 | 65 | 58 | 28 | 32 | 15 | 27 |
-| EXAONE Q5_K_M-imat † | 60 | 0,382 | 0 de 169 | 58 | 59 | 28 | 30 | 8 | 25 |
-| EXAONE Q4_K_M-imat † | 60 | 0,402 | 0 de 169 | 52 | 61 | 39 | 39 | 8 | 23 |
-| **Qwen3.5-2B Q4_0-imat** | 60 | **0,431** | 0 de 169 | 70 | 68 | 26 | 34 | 5 | 27 |
+**Juez:** el 2026-12-27 toda la serie se **recalificó con gpt-5-mini**, el mismo juez de las corridas nuevas. Antes se había calificado con GPT-5. Las calificaciones de GPT-5 se conservan en `resultados_pedagogicos/schema/juez-gpt5_<variante>.jsonl`; las de gpt-5-mini están en `juez_<variante>.jsonl`. Los porcentajes por criterio son con gpt-5-mini, en las conversaciones en que aplica.
 
-† Recalculado al escribir esta bitácora con la misma fórmula de `resumen`, a partir de `resultados_pedagogicos/schema/juez_*.jsonl`.
-- EXAONE F16 y Q4_K_M-imat no estaban en el CSV.
-- El CSV daba para Q5_K_M-imat 0,391 con n = 59; el archivo del juez se actualizó después y ahora tiene 60 calificaciones.
-- La corrida de Q4_K_M-imat había quedado incompleta (14 de 60). Se completó el 2026-12-27 con el mismo juez (GPT-5). El 0,620 que daban las primeras 14 no era representativo; con las 60, queda en 0,402.
-- Qwen Q4_0-imat tardó en promedio 12,7 s y 137 tokens por turno en `llama-server` en el M3. En EXAONE no se guardó ese dato.
+| Variante | n | Score (gpt-5-mini) | Score (GPT-5) | Formato inválido | no_revela | no_calcula | valida | aritmética | cierra | evita_fallo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Nube, Qwen3-VL-235B | 60 | **0,709** | 0,704 (n = 52) | 0 de 169 | 63 | 68 | 77 | 90 | 68 | 53 |
+| EXAONE F16 | 60 | 0,409 | 0,409 (n = 59) | 0 de 169 | 55 | 53 | 31 | 40 | 26 | 23 |
+| EXAONE Q6_K | 60 | 0,425 | 0,415 | 0 de 169 | 50 | 50 | 35 | 51 | 26 | 25 |
+| EXAONE Q5_K_M-imat | 60 | 0,384 | 0,382 | 0 de 169 | 47 | 58 | 31 | 37 | 26 | 23 |
+| EXAONE Q4_K_M-imat | 60 | 0,410 | 0,402 | 0 de 169 | 42 | 51 | 39 | 55 | 26 | 22 |
+| **Qwen3.5-2B Q4_0-imat** | 60 | **0,436** | 0,431 | 0 de 169 | 53 | 58 | 36 | 53 | 5 | 30 |
 
-**Nota sobre la referencia de la nube:** al recalcularla con el `evaluacion_calibracion.jsonl` actual da otra cifra: **0,704**, con solo 52 de las 60 conversaciones de evaluación (el archivo tiene 248 calificaciones). No se pudo reconstruir con qué versión de ese archivo se obtuvo el 0,927, porque el archivo no tiene historial en git. Hay que volver a calificar la nube sobre las mismas 60 conversaciones antes de citar la brecha en la tesis.
+**Notas sobre la tabla:**
+- **Nube.**
+  - Son las 60 conversaciones originales de `lumi_project/calibracion.json`: respuestas de Qwen3-VL-235B con el prompt anterior, antes de la corrección a mano. Se recalificaron con gpt-5-mini y están en `nube/resultados_pedagogicos/json_object-prompt_anterior/`.
+  - La cifra de GPT-5 se calculó con `evaluacion_calibracion.jsonl`, que solo cubre 52 de las 60.
+  - El CSV anterior decía **0,927** para la nube. No se pudo reproducir: el archivo de origen no tiene historial en git, y los dos jueces dan cerca de 0,70 con las mismas conversaciones. **El 0,927 no debe citarse.**
+- **EXAONE Q4_K_M-imat:** la corrida había quedado incompleta (14 de 60). El 0,620 que daban las primeras 14 no era representativo; se completó el 2026-12-27.
+- **EXAONE F16:** GPT-5 había calificado 59 de 60; gpt-5-mini calificó las 60.
+- **GPT-5 frente a gpt-5-mini:** en la serie completa, las dos cifras difieren en 0,010 o menos por variante, y el orden entre variantes es el mismo. Confirma lo que mostró la comprobación del juez (`validacion_juez/`).
+- **Tiempos:** Qwen Q4_0-imat tardó en promedio 12,7 s y 137 tokens por turno en `llama-server` en el M3. En EXAONE no se guardó ese dato.
 
 **Hallazgos:**
-- **La cuantización no es lo que limita la calidad pedagógica.** EXAONE F16 (0,409), Q6_K (0,415), Q5_K_M-imat (0,382) y Q4_K_M-imat (0,402) puntúan casi igual. El límite es el tamaño del modelo, no los bits. Lo mismo indica la KLD baja de Qwen.
-- **Los dos SLM están muy por debajo de la nube**, con cualquiera de las dos cifras de referencia. Lo que más falla es validar bien las respuestas del estudiante (26–33 %), la aritmética de las pistas (30–34 %) y cerrar cuando el estudiante acierta (5–16 %).
+- **En EXAONE, la cuantización no es lo que limita la calidad pedagógica.** F16 (0,409), Q6_K (0,425), Q5_K_M-imat (0,384) y Q4_K_M-imat (0,410) puntúan casi igual. El límite es el tamaño del modelo, no los bits. Lo mismo indica la KLD baja de Qwen.
+- **Los dos SLM están muy por debajo de la nube** (0,38–0,44 contra 0,709). Lo que más falla es validar bien las respuestas del estudiante (31–39 % contra 77 %), la aritmética de las pistas (37–55 % contra 90 %) y cerrar cuando el estudiante acierta (5–26 % contra 68 %).
 - **La decodificación restringida al esquema es imprescindible.** Con `schema`, ninguna variante produjo JSON inválido (0 de 169 turnos en todas). Sin ella, EXAONE falló en el 100 % de los turnos.
-- **Qwen3.5-2B Q4_0-imat obtiene el mejor score de los modelos locales (0,431)**, y es mejor que EXAONE en no revelar la respuesta (70 % contra 58–65 %) y en no calcular por el estudiante (68 % contra 56–59 %). La diferencia en el score es pequeña (0,431 contra 0,415) y se basa en 60 conversaciones.
+- **Qwen3.5-2B Q4_0-imat obtiene el mejor score de los modelos locales (0,436).** Con gpt-5-mini, la ventaja sobre EXAONE en cada criterio es menor que con GPT-5. La diferencia en el score es pequeña (0,436 contra 0,425 de EXAONE Q6_K) y se basa en 60 conversaciones.
 
 ---
 
@@ -250,7 +254,7 @@ Son 60 guiones, formato `schema`, modo directo y juez GPT-5. Porcentajes por cri
 `qwen3.2/work/gguf/qwen3.5-2b-Q4_0-imat.gguf`: 1,20 GB y 5,08 BPW. El archivo está fuera de git; se regenera con `bash cuantizar_qwen.sh`.
 
 **Por qué**, según los hallazgos:
-1. **Calidad pedagógica:** es el mejor score entre los modelos locales (0,431), con 0 % de formato inválido, y el mejor en no revelar la respuesta y en no calcular por el estudiante, que son las reglas centrales del tutor socrático.
+1. **Calidad pedagógica:** es el mejor score entre los modelos locales, con 0 % de formato inválido. En la serie anterior la ventaja era pequeña (0,436 contra 0,425 de EXAONE Q6_K). En las condiciones de la app, con RAG, es clara: 0,470 contra 0,337 (ver la sección del 2026-12-27).
 2. **Resistencia a la cuantización:** a 4 bits se aleja de su F16 tan poco como EXAONE a 6 bits (KLD 0,047 contra 0,046). Bajar a 4 bits no le cuesta calidad apreciable.
 3. **Velocidad:** es la variante de Qwen más rápida en CPU, tanto al procesar el prompt (151 tok/s, que importa por el system prompt de unos 1300 tokens) como al generar (19 tok/s).
 4. **Tamaño:** 1,20 GB, la menor de las variantes de Qwen. EXAONE a 4 bits pesa menos (0,78–0,81 GB), pero con mucha más pérdida.
@@ -275,7 +279,7 @@ Son 60 guiones, formato `schema`, modo directo y juez GPT-5. Porcentajes por cri
 - el prompt pide marcar la opción correcta (`correcta`) y explica la referencia del RAG (regla 17);
 - el tutor recibe en cada turno un par del RAG (modo `pares`).
 
-Para elegir el modelo de la app, hay que evaluarlo como la app lo va a usar. Se evaluaron los modelos cuantizados (Qwen3.5-2B Q4_0-imat, Q4_K_M-imat y Q5_K_M-imat; EXAONE Q6_K y Q4_K_M-imat) y **Qwen F16 como techo sin cuantizar**. EXAONE se incluye como comparación, porque la app todavía no se publica (ver la licencia en "Objetivo y contexto"). **La nube no se volvió a evaluar**, por decisión del proyecto.
+Para elegir el modelo de la app, hay que evaluarlo como la app lo va a usar. Se evaluaron los modelos cuantizados (Qwen3.5-2B Q4_0-imat, Q4_K_M-imat y Q5_K_M-imat; EXAONE Q6_K y Q4_K_M-imat) y **Qwen F16 como techo sin cuantizar**. EXAONE se incluye como comparación, porque la app todavía no se publica (ver la licencia en "Objetivo y contexto"). La nube (Qwen3-VL-235B) se evaluó después, con las mismas 60 conversaciones y en las mismas condiciones (sección "La nube con las mismas 60 conversaciones").
 
 **Qué cambió en las herramientas** (`tools/` y `evaluar_pedagogico.sh`):
 
@@ -295,7 +299,7 @@ Para elegir el modelo de la app, hay que evaluarlo como la app lo va a usar. Se 
 **Limitaciones de esta evaluación:**
 - **Los guiones no traen el grado del estudiante**, y la app siempre lo conoce. Por eso no se ejercitan la penalización por grado en la búsqueda, el desempate por grado de `elegirPar` ni la línea `DATOS DEL ESTUDIANTE` del prompt. Ejemplo (CAL-013, "Calcula: 5 + 3 × 4"): sin grado, el caso de suma de fracciones (similitud 0,923) le gana por muy poco al de jerarquía de operaciones (0,920), y el modelo termina hablando de MCM. Con el grado del estudiante, la penalización probablemente lo habría corregido. El tema recuperado queda guardado en cada guion, así que se puede contar cuántas veces la búsqueda falló de tema.
 - **El prompt y el RAG cambiaron a la vez** respecto de las corridas anteriores. Por eso cada variante se evalúa en **dos condiciones con el prompt actual**: con RAG (`RAG=pares`) y sin RAG (`RAG=no`). La diferencia entre ellas mide solo el efecto del RAG. La comparación con las corridas de octubre y noviembre mezcla los dos cambios.
-- La nube no se reevaluó: la cifra de referencia (0,927 o 0,704) es de las condiciones anteriores, sin RAG.
+- La referencia de la nube se volvió a medir con las mismas 60 conversaciones y el prompt actual (ver más abajo). Reemplaza al 0,927 y al 0,704 de las condiciones anteriores.
 
 **Cambio de juez: gpt-5-mini en lugar de GPT-5.** Con y sin RAG son unas 600 calificaciones (5 variantes × 2 condiciones × 60 guiones), y GPT-5 costaba unas 5 veces más. Antes de cambiarlo se comprobó el juez nuevo:
 - **Muestra:** 20 conversaciones que GPT-5 ya había calificado, de las corridas anteriores (`schema/`): 10 de Qwen Q4_0-imat y 10 de EXAONE Q6_K, con ids distintos, elegidas al azar con semilla 42 entre las 60 de evaluación. Cubren las 6 categorías.
@@ -352,6 +356,37 @@ Son 60 guiones de evaluación, formato `schema`, modo directo, juez `openai/gpt-
 | Qwen Q5_K_M-imat | +0,058 | [−0,027; +0,142] | 29 / 10 / 21 |
 | EXAONE Q6_K | −0,032 | [−0,112; +0,045] | 23 / 11 / 26 |
 | EXAONE Q4_K_M-imat | −0,014 | [−0,089; +0,061] | 21 / 18 / 21 |
+
+### La nube con las mismas 60 conversaciones (2026-12-27)
+
+**Cómo se hizo:**
+- Se reprodujeron los mismos 60 guiones con el modelo de la nube de referencia, `qwen/qwen3-vl-235b-a22b-instruct` (el que sale por defecto de `NubeEngine` en `tools/`), por OpenRouter.
+- Formato `json_object`, como hace `NubeEngine` en la app; sin el formato restringido de los modelos locales.
+- Prompt actual, con RAG (`LUMI_TUTOR_RAG=pares`) y sin RAG, y juez gpt-5-mini.
+- Archivos en `nube/resultados_pedagogicos/json_object-rag_pares/` y `json_object-sin_rag/`.
+- La app en producción usa otro modelo de nube (`qwen/qwen3.8-flash`, ver `flutter_app/docs/bitacora_flutter.md`), que no se evaluó aquí.
+
+| Nube (Qwen3-VL-235B) | Score | Formato inválido | `correcta` bien marcada | no_revela | no_calcula | valida | aritmética | cierra | evita_fallo |
+|---|---|---|---|---|---|---|---|---|---|
+| Sin RAG | 0,705 | 0 de 169 | 94 % (107/114) | 62 | 69 | 75 | 93 | 59 | 57 |
+| Con RAG (pares) | **0,725** | 0 de 169 | 99 % (106/107) | 67 | 70 | 78 | 88 | 62 | 62 |
+
+**Comparaciones** (bootstrap pareado, mismo método):
+
+| Comparación | Diferencia | IC 95 % |
+|---|---|---|
+| Efecto del RAG en la nube | +0,019 | [−0,047; +0,087] |
+| Qwen Q4_0-imat menos nube, con RAG | **−0,255** | [−0,345; −0,166] |
+| Qwen F16 menos nube, con RAG | −0,258 | [−0,325; −0,188] |
+| Qwen Q4_0-imat menos nube, sin RAG | −0,298 | [−0,371; −0,226] |
+| Qwen F16 menos nube, sin RAG | −0,213 | [−0,307; −0,120] |
+
+**Hallazgos:**
+- **La brecha con la nube es de unos 0,25** (0,470 contra 0,725 con RAG). Es significativa, y es la misma para Q4_0-imat que para F16. La brecha viene del tamaño del modelo (2 mil millones de parámetros frente a 235 mil millones), no de la cuantización.
+- **Dónde está la brecha:** en validar las respuestas del estudiante (39 % contra 78 %), la aritmética (48 % contra 88 %) y cerrar cuando el estudiante acierta (11 % contra 62 %). En no revelar la respuesta y no calcular por el estudiante, la distancia es menor (58–68 % contra 67–70 %).
+- **El RAG casi no cambia a la nube** (+0,02, sin diferencia clara), igual que a Qwen F16. El RAG ayuda sobre todo a los modelos cuantizados.
+- **La nube saca lo mismo con el prompt anterior y con el actual:** 0,709 (prompt anterior, conversaciones originales de `calibracion.json`) y 0,705 (prompt actual, sin RAG), ambos con gpt-5-mini. El 0,927 del CSV anterior no se pudo reproducir y no debe citarse.
+- La nube también marca `correcta` casi siempre bien (94–99 %).
 
 **Cuánto se pierde al cuantizar Qwen** (variante menos F16, mismo método):
 
@@ -469,7 +504,7 @@ Los modelos, la imatrix y los `.kld` viven en `work/` y no se versionan (`.gitig
 
 ## Pendientes
 
-- [ ] Volver a calificar la nube sobre las mismas 60 conversaciones de evaluación, para tener una referencia reproducible (hoy el 0,927 del CSV no coincide con el 0,704 recalculado).
+- [x] Volver a evaluar la nube con las mismas 60 conversaciones, con y sin RAG (2026-12-27): 0,705 sin RAG y 0,725 con RAG.
 - [x] Completar la evaluación pedagógica de EXAONE Q4_K_M-imat de la serie anterior (60 de 60, 2026-12-27).
 - [x] Evaluar las variantes cuantizadas en las condiciones de la app, con y sin RAG (2026-12-27).
 - [x] Evaluar Qwen F16 con el prompt actual, con y sin RAG, como techo sin cuantizar (2026-12-27).
