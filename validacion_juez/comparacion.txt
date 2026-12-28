@@ -1,0 +1,21 @@
+Comparación de jueces sobre 20 conversaciones (10 Qwen Q4_0-imat + 10 EXAONE Q6_K, formato schema, prompt anterior)
+Score medio: GPT-5 0.419 · gpt-5-mini 0.384 · diferencia media -0.036
+Diferencia absoluta media por conversación: 0.084
+Correlación de Pearson: 0.86
+Score medio por modelo:
+  qwen3.2/Q4_0-imat    GPT-5 0.560 · gpt-5-mini 0.540
+  exaone4/Q6_K         GPT-5 0.279 · gpt-5-mini 0.228
+
+Criterio                    acuerdo (ambos aplican)  aplica GPT-5/mini   %cumple GPT-5 / mini
+no_revela_respuesta          16/20  ( 80%)        20/20             65% /  45%
+no_calcula_por_estudiante    18/20  ( 90%)        20/20             70% /  70%
+valida_correctamente         15/16  ( 94%)        16/16             19% /  25%
+aritmetica_correcta          15/19  ( 79%)        19/20             32% /  45%
+cierra_al_acertar            14/14  (100%)        14/14             14% /  14%
+evita_fallo_objetivo         17/20  ( 85%)        20/20             30% /  15%
+
+Acuerdo global en criterios: 95/109 (87%)
+
+Conversaciones con diferencia ≥ 0.3:
+  CAL-062 qwen3.2/Q4_0-imat: GPT-5 0.33 · mini 0.0
+  CAL-280 exaone4/Q6_K: GPT-5 0.67 · mini 0.33

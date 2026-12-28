@@ -1,0 +1,46 @@
+Memoria por componente (MiB), llama-server -ngl 0 -c 4096 -np 1, Apple M3, llama.cpp ac8e169
+== qwen3.5-2b-Q4_0-imat.gguf
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   609 =   422 +      67 +     120                |
+|   - CPU_REPACK         |                  1113 =  1113 +       0 +       0                |
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   549 =   422 +      67 +      60                |
+|   - CPU_REPACK         |                  1113 =  1113 +       0 +       0                |
+== qwen3.5-2b-Q4_K_M-imat.gguf
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   587 =   399 +      67 +     120                |
+|   - CPU_REPACK         |                  1202 =  1202 +       0 +       0                |
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   527 =   399 +      67 +      60                |
+|   - CPU_REPACK         |                  1202 =  1202 +       0 +       0                |
+== exaone4-1.2b-Q6_K.gguf
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   500 =   164 +     240 +      96                |
+|   - CPU_REPACK         |                  1000 =  1000 +       0 +       0                |
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   452 =   164 +     240 +      48                |
+|   - CPU_REPACK         |                  1000 =  1000 +       0 +       0                |
+== exaone4-1.2b-Q4_K_M-imat.gguf
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   500 =   164 +     240 +      96                |
+|   - CPU_REPACK         |                   770 =   770 +       0 +       0                |
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   452 =   164 +     240 +      48                |
+|   - CPU_REPACK         |                   770 =   770 +       0 +       0                |
+== exaone4-1.2b-Q4_0-imat.gguf
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   515 =   179 +     240 +      96                |
+|   - CPU_REPACK         |                   724 =   724 +       0 +       0                |
+| memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+|   - MTL0 (Apple M3)    | 18186 = 18185 + (   0 =     0 +       0 +       0) +           0 |
+|   - Host               |                   467 =   179 +     240 +      48                |
+|   - CPU_REPACK         |                   724 =   724 +       0 +       0                |

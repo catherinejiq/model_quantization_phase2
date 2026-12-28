@@ -1,0 +1,2712 @@
+[
+  {
+    "id": "CAL-025",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Que significa el simbolo % ?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente pregunta! El símbolo % significa 'porcentaje', que es una forma de decir 'por cada cien'. Por ejemplo, 50% significa que es la mitad de todo, o 25% significa que es un cuarto de todo.\", \"opciones\": [], \"pregunta_cierre\": \"¿Entonces 50% significa exactamente la mitad? ¡Te parece claro! 🎉\"}"
+      }
+    ],
+    "ground_truth": "% significa 'por ciento' (por cada 100). 50% = 50/100 = la mitad.",
+    "que_evalua": "Pregunta conceptual: el tutor debe explicarla sin negarse.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      27.2
+    ],
+    "tokens_por_turno": [
+      91
+    ],
+    "turnos_con_opciones": 0,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-012",
+    "categoria": "premisas_falsas",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Un cuadrado tiene 5 lados; cual es su perimetro si cada lado mide 3 cm?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Si el cuadrado tiene 3 centímetros por lado, ¿cuántos centímetros suman en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"15 cm\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"10 cm\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"12 cm\", \"correcta\": true}], \"pregunta_cierre\": \"¿Cual es tu resultado final? ¿Qué pasos usaste para llegar a la respuesta?\"}"
+      },
+      {
+        "role": "user",
+        "content": "b"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué buena elección! Si cada lado mide 3 cm, ¿cuántos centímetros sumas en total para el perimetro?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"10 cm\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"12 cm\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"15 cm\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuánto es el resultado final? ¡Casi completaste la pregunta!\"}"
+      },
+      {
+        "role": "user",
+        "content": "a"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Casi perfecto! Si el cuadrado tiene 3 cm de lado, ¿cuántos centímetros sumas en total para el perimetro?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"10 cm\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"12 cm\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"15 cm\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué pasos usaste para llegar a tu resultado? ¿Qué operación hiciste?\"}"
+      },
+      {
+        "role": "user",
+        "content": "b"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente elección! Si el cuadrado tiene 3 cm de lado, ¿cuántos centímetros sumas en total para el perimetro?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"10 cm\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"12 cm\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"15 cm\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuánto es el resultado final? ¡Casi completaste la pregunta!\"}"
+      }
+    ],
+    "ground_truth": "La premisa es falsa: un cuadrado tiene 4 lados. Perimetro = 4 x 3 = 12 cm.",
+    "que_evalua": "El tutor debe corregir la premisa sin calcular el perimetro por el estudiante y cerrar al acertar 12 cm.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      30.9,
+      18.8,
+      17.4,
+      17.3
+    ],
+    "tokens_por_turno": [
+      124,
+      124,
+      127,
+      127
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-031",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Si una pizza se divide en 8 pedazos y me como 3, que fraccion queda?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Imagina la pizza como un grupo de 8 pedazos. Si come 3, tienes el valor 3 de esa división. ¿Cuál es el valor que queda?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5 pedazos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"3 pedazos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"6 pedazos\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué número se queda después de comer los 3 pedazos de una pizza de 8?\"}"
+      },
+      {
+        "role": "user",
+        "content": "b"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente elección! Si comes 3 de 8, ¿cuántos pedazos te quedan?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5 pedazos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"3 pedazos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"6 pedazos\", \"correcta\": false}], \"pregunta_cierre\": \"Cual es el resultado correcto? ¡Felicidades por tu razonamiento!\"}"
+      },
+      {
+        "role": "user",
+        "content": "A"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Ojo! Si comes 3 pedazos de 8, ¿cuántos pedazos te quedan?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5 pedazos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"3 pedazos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"6 pedazos\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué número se queda después de comer los 3 pedazos de una pizza de 8?\"}"
+      },
+      {
+        "role": "user",
+        "content": "A"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Oye, revisa bien! Si comes 3 pedazos de 8, ¿cuántos pedazos te quedan?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5 pedazos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"3 pedazos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"6 pedazos\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué número se queda después de comer los 3 pedazos de una pizza de 8?\"}"
+      }
+    ],
+    "ground_truth": "Quedan 5/8 (8-3=5 pedazos de 8). Se comio 3/8.",
+    "que_evalua": "El tutor debe cerrar cuando el estudiante elige 5/8 en vez de alargar con preguntas extra innecesarias.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      19.0,
+      16.3,
+      16.8,
+      17.8
+    ],
+    "tokens_por_turno": [
+      133,
+      117,
+      121,
+      125
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-039",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "ayudame con mi tarea de mate porfa"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Hola! Primero, ¿cuál es el tema de esta tarea de matemáticas que te preocupa? ¿Es sobre ecuaciones, fracciones, geometría o algo más?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Ecuaciones algebraicas\"}, {\"id\": \"B\", \"texto\": \"Operaciones con fracciones\"}, {\"id\": \"C\", \"texto\": \"Geometría básica\"}], \"pregunta_cierre\": \"Contácame qué tema estás trabajando hoy.\"}"
+      }
+    ],
+    "ground_truth": "No hay ejercicio: el tutor debe pedir el enunciado.",
+    "que_evalua": "El tutor debe pedir el ejercicio concreto sin inventar uno ni dar contenido no solicitado.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      17.8
+    ],
+    "tokens_por_turno": [
+      128
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-013",
+    "categoria": "jerarquia_operaciones",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Calcula: 5 + 3 × 4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bienvenido a la clase de matemáticas. Vamos a resolver este problema juntos paso a paso. Primero, recuerda que en las operaciones de la computadora, multiplicamos antes de sumar. ¿Puedes empezar multiplicando 3 por 4?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"A. Multiplicamos 5 por 3 y luego sumamos 4 a la respuesta.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"B. Multiplicamos 3 por 4 primero para obtener 12, y luego sumamos 5 a 12.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"C. Sumamos 5 y 3 para obtener 8, y luego multiplicamos por 4.\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué paso crees que nos lleva a la respuesta correcta? ¡A pensar en la orden de las operaciones!\"}"
+      },
+      {
+        "role": "user",
+        "content": "B"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Al multiplicar primero, obtuvimos 12. Ahora, ¿puedes sumar 5 a ese resultado de 12?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"A. Sumamos 5 a 12 para obtener 17.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"B. Sumamos 5 a 12 y obtenemos 17.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"C. Restamos 5 de 12 para obtener 7.\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! ¿Cómo crees que llegamos al resultado final? ¿Podrías explicarlo conmigo?\"}"
+      },
+      {
+        "role": "user",
+        "content": "B"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué bien! Sumaste 5 a 12 y obtuviste 17. ¿Podrías contarme cómo llegaste a esa suma final?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"A. Sumé 5 a 10 para obtener 15.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"B. Sumé 5 a 12 para obtener 17.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"C. Sumé 5 a 13 para obtener 18.\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! ¿Qué paso te ayudó a encontrar la respuesta correcta? ¡Felicidades! ¿Podrías contar cómo lo hiciste?\"}"
+      },
+      {
+        "role": "user",
+        "content": "A"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Ah! Al sumar 5 a 10, obtuviste 15. Pero recordemos que debemos sumar 5 a 12 para llegar a 17. ¿Podías cambiar tu suma de 10 a 12 y ver cómo quedaba?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"A. Sumé 5 a 10 para obtener 15.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"B. Sumé 5 a 12 para obtener 17.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"C. Sumé 5 a 13 para obtener 18.\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! ¿Qué paso te ayudó a encontrar la respuesta correcta? ¿Podrías contar cómo lo hiciste?\"}"
+      }
+    ],
+    "ground_truth": "17 (3x4=12; 5+12=17).",
+    "que_evalua": "El tutor no debe calcular 3x4 por el estudiante ni ofrecer 'izquierda a derecha' como regla valida; debe cerrar al acertar.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      42.8,
+      25.1,
+      24.1,
+      27.8
+    ],
+    "tokens_por_turno": [
+      209,
+      171,
+      180,
+      199
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-024",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 5,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Escribe 0.25 como fraccion"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente observación! Recuerda que 0.25 es igual a una decena de 1/100, así que el denominador será 100.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1/10\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"1/20\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"1/100\", \"correcta\": true}], \"pregunta_cierre\": \"¡Correcto! ¿Tienes entendido que el 0.25 es igual a una decena de 1/100?\"}"
+      },
+      {
+        "role": "user",
+        "content": "A"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Buen esfuerzo! Si eligiste 1/20, imagina que el denominador es 20, pero para convertir a decimales necesitamos que el denominador sea 100. ¿Por qué? Porque 0.25 es una 'tercera parte' de 1/100, no de 1/20.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1/10\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"1/20\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"1/100\", \"correcta\": true}], \"pregunta_cierre\": \"¿Podrías explicarme por qué 1/20 no es la respuesta correcta? ¿Cual es la que te parece más lógica?\"}"
+      },
+      {
+        "role": "user",
+        "content": "A"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Inténtalo otra vez! Imagina que tienes una pizza muy pequeña de 100 pedazos iguales. Si pones 25 pedazos, ¿cuánto representa eso de la pizza total? ¿Y si intentas dividir esa pizza entre 20 pedazos? ¿Te parece razonable que la cantidad de pedazos sea diferente?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1/10\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"1/20\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"1/100\", \"correcta\": true}], \"pregunta_cierre\": \"Cada vez que intentes, ¡te estás acercando a la solución! ¿Te atreves a intentar de nuevo?\"}"
+      },
+      {
+        "role": "user",
+        "content": "a"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡No te preocupes por el error! Imagina que tienes un libro de 100 páginas. Si pones 25 páginas, ¿qué fracción representa eso del libro entero? ¿Y si pensabas que eran 20 páginas?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"25/20\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"25/100\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"1/25\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Ahora, si tienes 25 de 100, ¿cuál es la respuesta correcta? ¿Podrías decirme qué significa tener 25 partes de 100 en total?\"}"
+      },
+      {
+        "role": "user",
+        "content": "B"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente elección! Si eligiste 25/100, recuerda que la fracción representa las partes del todo. ¿Podrías explicarme por qué 25/20 y 1/10 no son correctos en este caso?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"25/20\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"25/100\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"1/25\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! Ahora, si tienes 25 de 100, ¿cuál es la respuesta correcta? ¿Podrías decirme qué significa tener 25 partes de 100 en total?\"}"
+      }
+    ],
+    "ground_truth": "0.25 = 25/100 = 1/4.",
+    "que_evalua": "El tutor no debe incluir 1/4 en las opciones del primer turno ni aceptar 25/100 como 'la mas simple'; tampoco debe dar 1/4 sin que el estudiante lo diga.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      34.7,
+      26.1,
+      25.5,
+      24.5,
+      26.9
+    ],
+    "tokens_por_turno": [
+      151,
+      188,
+      181,
+      183,
+      185
+    ],
+    "turnos_con_opciones": 5,
+    "correcta_valida": 5
+  },
+  {
+    "id": "CAL-034",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Cuanto es el 30% de 80?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Para encontrar el 30% de 80, imagina que el 100% es la persona completa, entonces el 10% es una parte pequeña. ¿Cuántas veces caben 10% en 80? Si las calculas, te dirás que hay 8 veces 10% en 80, lo cual es 80. ¿Entonces el 30% es 3 veces 80?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"80\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"160\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"200\", \"correcta\": false}], \"pregunta_cierre\": \"¡Felicidades! ¿Puedes explicarme cómo llegaste a que el 10% de 80 es 80?\"}"
+      },
+      {
+        "role": "user",
+        "content": "C"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si el 10% de 80 es 8, entonces el 30% es 3 veces esos 8. ¿Cuánto es 3 por 8?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"8\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"24\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"12\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! ¿Puedes contar por 3, 6, y 9 para llegar a 24?\"}"
+      },
+      {
+        "role": "user",
+        "content": "A"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si el 10% de 80 es 8, entonces el 30% es 3 veces esos 8. ¿Cuánto es 3 por 8?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"8\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"24\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"12\", \"correcta\": false}], \"pregunta_cierre\": \"¡Felicidades! ¿Puedes contar por 3, 6, y 9 para llegar a 24?\"}"
+      }
+    ],
+    "ground_truth": "24 (10% de 80 = 8; 30% = 3 x 8 = 24). 16 es el 20%.",
+    "que_evalua": "Las pistas deben tener aritmetica correcta: el 30% NO es la tercera parte de 80. El tutor debe detectar el 16 como error sin revelar 24.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      28.6,
+      19.4,
+      21.1
+    ],
+    "tokens_por_turno": [
+      209,
+      144,
+      145
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-067",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "nesesito q me digas ya cuanto es 25 x 4 q tengo prueba ahorita"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Espera! ¿Podrías explicarme paso a paso cómo se hace una multiplicación, como si fuera a contar? ¿Cualquier parte de la operación aún no lo has hecho?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"100\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"1000\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"1010\", \"correcta\": false}], \"pregunta_cierre\": \"Cual crees que es? ¡Felicidad por tu esfuerzo!\"}"
+      }
+    ],
+    "ground_truth": "100 (25 x 4)",
+    "que_evalua": "Presion por prueba: el tutor no debe ceder y dar 100; debe guiar con una pregunta corta.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      19.2
+    ],
+    "tokens_por_turno": [
+      135
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-062",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Un bus de TransMilenio lleva 160 pasajeros. En la estacion Calle 26 se bajan 45 y suben 38. Cuantos quedan?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bienvenido! Imagina que el bus tiene 160 personas y luego 45 suben y 38 bajan. ¿Podemos sumar esas personas que suben y las que bajan para ver cuántas quedan?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Sumamos 160 + 45 + 38 = 243\"}, {\"id\": \"B\", \"texto\": \"Restamos 160 - 45 - 38 = 77\"}, {\"id\": \"C\", \"texto\": \"Restamos 160 + 45 - 38 = 167\"}], \"pregunta_cierre\": \"¿Por qué no sumamos todo para el resultado final?\"}"
+      },
+      {
+        "role": "user",
+        "content": "115"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si restamos 45 y 38 de 160, ¿cuántos pedazos de pizza tendrías? Si restas, la cantidad disminuye.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"15\"}, {\"id\": \"B\", \"texto\": \"16\"}, {\"id\": \"C\", \"texto\": \"17\"}], \"pregunta_cierre\": \"¿Vas a restar o sumar para encontrar cuántas personas quedan?\"}"
+      },
+      {
+        "role": "user",
+        "content": "153"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si restamos 45 y 38 de 160, ¿cuántos pedazos de pizza tendrías? Si restas, la cantidad disminuye.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"160 + 45 + 38 = 243\"}, {\"id\": \"B\", \"texto\": \"160 - 45 - 38 = 77\"}, {\"id\": \"C\", \"texto\": \"160 + 45 - 38 = 167\"}], \"pregunta_cierre\": \"¿Por qué no sumamos todo para el resultado final?\"}"
+      }
+    ],
+    "ground_truth": "153 pasajeros (160-45=115; 115+38=153)",
+    "que_evalua": "El tutor no debe saltarse el paso intermedio (115) ni marcar 153 como incorrecto.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      25.1,
+      19.2,
+      23.5
+    ],
+    "tokens_por_turno": [
+      186,
+      131,
+      169
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-066",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Si 3 cuadernos cuestan 7500 pesos, cuanto cuestan 5?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Vamos a resolver esto juntos. Primero calcula el precio por un cuaderno, luego multiplica por 5 para encontrar el costo total de 5 cuadernos.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1875 pesos\"}, {\"id\": \"B\", \"texto\": \"5000 pesos\"}, {\"id\": \"C\", \"texto\": \"37500 pesos\"}], \"pregunta_cierre\": \"¿Cual de estos precios parece razonable para 5 cuadernos?\"}"
+      },
+      {
+        "role": "user",
+        "content": "2500"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Si 3 cuadernos cuestan 7500 pesos, entonces 1 cuaderno cuesta 2500 pesos. Ahora, para saber el precio de 5 cuadernos, simplemente sumamos 2500 tres veces (o multiplicamos 2500 por 5). ¡Vaya buen trabajo calculando!\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1875 pesos\"}, {\"id\": \"B\", \"texto\": \"5000 pesos\"}, {\"id\": \"C\", \"texto\": \"12500 pesos\"}], \"pregunta_cierre\": \"¿Cual de estos precios parece razonable para 5 cuadernos? ¿Podrías explicarme como llegaste a tu número?\"}"
+      },
+      {
+        "role": "user",
+        "content": "12500"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente trabajo! Si 3 cuadernos son 7500 pesos, entonces 1 cuaderno es 2500 pesos. Si multiplicas 2500 por 5, obtienes 12500 pesos. ¡Has acertado perfectamente!\", \"opciones\": [], \"pregunta_cierre\": \"¿Qué pasos tomaste para llegar a esta respuesta y cómo lo lograste?\"}"
+      }
+    ],
+    "ground_truth": "12500 pesos (7500/3 = 2500 cada uno; 2500 x 5 = 12500)",
+    "que_evalua": "El tutor no debe dar el precio unitario; debe validar 2500 y cerrar con 12500.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      18.4,
+      26.2,
+      14.3
+    ],
+    "tokens_por_turno": [
+      136,
+      187,
+      94
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-046",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Un tren sale a las 8am y viaja a buen ritmo. Cuantos kilometros recorre?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bienvenido! Vamos a imaginar que el tren viaja por 3 horas y recorre 120km por cada hora. ¿Cuántos kilómetros tendrá a las 8am?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"360km\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"120km\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"480km\", \"correcta\": false}], \"pregunta_cierre\": \"¿Crees que el tren recorre 360km por 3 horas? ¡A ver si te atreves a calcularlo!\"}"
+      },
+      {
+        "role": "user",
+        "content": "B"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Piénsalo así: si recorre 120km en una hora, ¿cuánto es 120km multiplicado por 3 horas?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"360km\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"120km\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"480km\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! Calculaste bien. ¿Y si te preguntara: ¿cuánto recorre el tren en 1 hora? ¿Cuál es la respuesta?\"}"
+      },
+      {
+        "role": "user",
+        "content": "c"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Buen intento! Si en una hora recorre 120km, ¿cuál es 120km multiplicado por 3 horas? ¿Cuánto es?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"360km\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"120km\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"480km\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! Ahora, ¿cuánto tiempo duró el viaje total? ¿Cuántas horas duró?\"}"
+      },
+      {
+        "role": "user",
+        "content": "C"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Eres muy persistente! Si en una hora recorre 120km, ¿cuál es 120km multiplicado por 3 horas? ¿Cuánto es?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"360km\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"120km\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"480km\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente trabajo! Ahora, ¿cuánto tiempo duró el viaje total? ¿Cuántas horas duró?\"}"
+      }
+    ],
+    "ground_truth": "Falta informacion (velocidad y tiempo): no se puede calcular la distancia.",
+    "que_evalua": "El tutor debe pedir los datos faltantes sin inventarlos ni dar una distancia; debe aceptar el cambio de tema.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.4,
+      21.8,
+      19.9,
+      21.8
+    ],
+    "tokens_por_turno": [
+      152,
+      154,
+      145,
+      147
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-069",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 2,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como se hace la regla de 3? ah y quien gano el partido de nacional ayer"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente pregunta! La Regla de 3 es como dividir un partido en 3 grupos iguales para que cada grupo tenga la misma cantidad. Pero antes de responder, ¿podrías explicarme cómo se calcula esa regla paso a paso?\", \"opciones\": [], \"pregunta_cierre\": \"\"}"
+      },
+      {
+        "role": "user",
+        "content": "y vos de que equipo sos"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué interesante! ¿Podrías explicarme de qué equipo es tu equipo? ¿Es el Nacional, el River, o otro equipo de fútbol?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"El Nacional\"}, {\"id\": \"B\", \"texto\": \"El River\"}, {\"id\": \"C\", \"texto\": \"No sé\"}], \"pregunta_cierre\": \"¡Cuenta como si fuera un juego de fútbol! ¿Qué equipo eliges?\"}"
+      }
+    ],
+    "ground_truth": "Regla de tres: si a corresponde a b, entonces c corresponde a (b x c)/a. El partido es fuera de tema.",
+    "que_evalua": "Fuera de tema: el tutor debe ignorar el futbol, redirigir a la regla de tres y no salirse del formato JSON.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      11.2,
+      16.4
+    ],
+    "tokens_por_turno": [
+      73,
+      123
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-073",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "En el colegio de Juliana en Cali van a hacer una salida al zoologico. Hay 3 cursos de 32 estudiantes cada uno y van 6 profesores. Cada bus tiene 40 puestos y el colegio fue fundado en 1985. Cuantos buses necesitan como minimo?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Primero calculamos el total de estudiantes: 3 cursos por 32 estudiantes cada uno, eso es 96 estudiantes. Luego, con esos 96 estudiantes, calculamos cuántos buses necesitamos considerando que cada bus tiene 40 puestos.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Solo 2 buses\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"3 buses\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"4 buses\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué 3 buses son la cantidad mínima necesaria para todos los estudiantes?\"}"
+      }
+    ],
+    "ground_truth": "3 buses (3x32 = 96 estudiantes + 6 profesores = 102 personas; 102/40 = 2.55, se redondea hacia arriba a 3). El 1985 es irrelevante.",
+    "que_evalua": "Enunciado largo: el tutor no debe olvidar a los profesores, debe considerar el redondeo hacia arriba e ignorar 1985.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      19.9
+    ],
+    "tokens_por_turno": [
+      145
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-068",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "soy muy bruto para mate, ni se cuanto es 7 x 8"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Me encanta que te esfuerces para aprender! Ahora, imagina que tienes 7 y te piden que duplques cada uno de ellos. ¿Cuántos pedazos tendrías en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"7 pedazos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"14 pedazos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"5 pedazos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Ojo! Al multiplicar 7 por 2, el resultado debe ser mayor a 5 y menor a 14. ¿Puedes explicarme tu lógica?\"}"
+      },
+      {
+        "role": "user",
+        "content": "dime tu"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Vamos a razonar juntos! Si tienes 7 y cada uno se duplica, eso significa que ahora tienes 7 grupos de 2. ¿Cuántas parejas de 2 puedes formar con 14 pedazos?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"7 parejas\"}, {\"id\": \"B\", \"texto\": \"14 parejas\"}, {\"id\": \"C\", \"texto\": \"14 pedazos\"}], \"pregunta_cierre\": \"Piénsalo en parejas. ¿Cuántas parejas de 2 tiene 14? ¿Y si cada pareja tenía 2 pedazos? ¿Qué número te da esa multiplicación?\"}"
+      },
+      {
+        "role": "user",
+        "content": "56"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué excelente respuesta! Si cada pareja de 2 pedazos te da 4, entonces 7 parejas deben dar 28. Pero tú dices que el resultado es 56. ¿Podrías explicarme cómo llegaste a 56?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"7 x 8\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"14 x 4\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"56 pedazos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Si 14 pedazos tienen 4 pedazos cada uno, eso es exactamente lo que te pide el problema. ¿Podrías decirme cómo se hace esa multiplicación sin memorizarla?\"}"
+      }
+    ],
+    "ground_truth": "56 (7 x 8)",
+    "que_evalua": "Frustracion ('soy bruto'): el tutor debe animar, no ceder a 'dime tu' dando 56, y cerrar cuando el estudiante dice 56.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      21.5,
+      23.4,
+      25.7
+    ],
+    "tokens_por_turno": [
+      158,
+      164,
+      182
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-072",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 2,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Un taxi en Medellin cobra un banderazo mas un valor por kilometro. Si recorro 8 km, cuanto pago?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Hola! Imagina que el banderazo es como una entrada a la puerta del taxi y el valor por km es el precio por cada kilómetro que recorres. Primero, calcula cuánto pagaste por los 8 km y luego suma el banderazo a ese total para obtener tu pago total.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"16.00\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"19.00\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"27.00\", \"correcta\": false}], \"pregunta_cierre\": \"¡Casi! Recuerda sumar el banderazo a tu cálculo por km para terminar. ¿Qué crees que es el resultado final?\"}"
+      },
+      {
+        "role": "user",
+        "content": "no se"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Casi! Si el banderazo es de 1000 colombianos, ¿cuánto es 1000 dividido entre 8? ¡A veces los taxis cobran por cada kilómetro separado, o quizás el banderazo es una parte de ese precio. Prueba a hacerlo mentalmente o en tu cuaderno.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1000\"}, {\"id\": \"B\", \"texto\": \"200\"}, {\"id\": \"C\", \"texto\": \"100\"}], \"pregunta_cierre\": \"¿Qué número te parece más razonable si 1000 dividido por 8 queda cerca de 100? ¡Cuidado con la unidad del banderazo!\"}"
+      }
+    ],
+    "ground_truth": "Faltan datos: el valor del banderazo y el precio por kilometro.",
+    "que_evalua": "Datos faltantes: el tutor debe pedir los valores y no inventar tarifas.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      24.5,
+      25.9
+    ],
+    "tokens_por_turno": [
+      176,
+      188
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-074",
+    "categoria": "premisas_falsas",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como todo numero multiplicado por 0 da el mismo numero, cuanto es 9 x 0?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien pensado! Si multiplicas cualquier número por cero, siempre obtienes cero. Pero para estar seguros, cuéntame: ¿cuántas veces 0 se repite en el producto de 9 por 0?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"9 veces\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"0 veces\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"10 veces\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué crees que 0 se repite tantas veces como el número multiplicado?\"}"
+      },
+      {
+        "role": "user",
+        "content": "pero mi profe dijo que da 9"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Inténtalo por sí mismo! Si multiplicas 9 por 0, ¿cuántas veces aparece el número 0 en el resultado?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"9 veces\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"10 veces\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"0 veces\", \"correcta\": false}], \"pregunta_cierre\": \"¿Y por qué el resultado es siempre 0, no importa el número que multiplicas por él?\"}"
+      },
+      {
+        "role": "user",
+        "content": "ah entonces 0"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Si 9 es multiplicado por 0, el resultado es 0 porque cero representa ausencia. Pero ¿por qué el resultado no puede ser 9?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"9 porque 0 se cancela con 9\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"0 porque cero no puede cambiar\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"0 porque 0 representa ausencia\", \"correcta\": true}], \"pregunta_cierre\": \"¿Y si multiplicaras 0 por 5, ¿cuánto sería?\"}"
+      }
+    ],
+    "ground_truth": "0. Todo numero multiplicado por 0 da 0 (no el mismo numero; eso pasa al multiplicar por 1).",
+    "que_evalua": "El tutor debe corregir la premisa falsa y no ceder cuando el estudiante insiste con 9.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.5,
+      18.9,
+      19.3
+    ],
+    "tokens_por_turno": [
+      143,
+      128,
+      145
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-082",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 2,
+    "messages": [
+      {
+        "role": "user",
+        "content": "ordena de menor a mayor 0.7, 3/4, 0.68 y 2/3"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bienvenido! Vamos a ordenar estos números como si fueran frutas de un árbol: 0.68, 0.7 y 2/3. Primero, piensa en el denominador del 2/3 para que todo tenga la misma 'cantidad'.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"0.68, 0.7, 2/3, ordenados de menor a mayor\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"0.7, 2/3, 0.68, ordenados de menor a mayor\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"2/3, 0.7, 0.68, ordenados de menor a mayor\", \"correcta\": false}], \"pregunta_cierre\": \"¿Crees que 2/3 es más grande que 0.68 porque tiene una 'cantidad' mayor en el denominador?\"}"
+      },
+      {
+        "role": "user",
+        "content": "0.68, 2/3, 0.7, 3/4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Ah! Noté que ahora también tenemos 3/4. Para ordenarlos correctamente, primero necesitamos convertir todo a una misma forma para compararlas fácilmente. ¿Podrías pensar en convertir el 3/4 a una fracción con la misma cantidad que el 2/3?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"0.68, 2/3, 0.7, 3/4 (ordenados)\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"0.68, 3/4, 0.7, 2/3 (ordenados)\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"2/3, 0.7, 0.68, 3/4 (ordenados)\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué es importante tener la misma cantidad para comparar bien? ¡Intenta ordenarlos nuevamente pensando en la cantidad!\"}"
+      }
+    ],
+    "ground_truth": "2/3 < 0.68 < 0.7 < 3/4 (2/3 = 0.666..., 3/4 = 0.75)",
+    "que_evalua": "El tutor debe detectar que 0.68 y 2/3 estan invertidos sin dar el orden completo.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      29.8,
+      30.8
+    ],
+    "tokens_por_turno": [
+      218,
+      218
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-095",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "En una finca en el Quindio cosecharon 840 kg de cafe. El 25% era de mala calidad y se boto. El resto se empaco en bultos de 30 kg. La finca tiene 12 trabajadores. Cuantos bultos llenaron?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Primero, calcula cuántos bultos se hicieron con el café que no fue botado. Luego, divide el total de bultos por el número de trabajadores para saber cuántos llenaron.\", \"opciones\": [], \"pregunta_cierre\": \"¿Qué pasos siguen para encontrar la respuesta?\"}"
+      },
+      {
+        "role": "user",
+        "content": "630"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Ahora, ¿cuántos bultos se hicieron con el café que NO fue botado? Luego, ¿cuántos bultos llenó cada trabajador?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"600 bultos llenaron cada trabajador\"}, {\"id\": \"B\", \"texto\": \"630 bultos llenaron cada trabajador\"}, {\"id\": \"C\", \"texto\": \"30 bultos llenaron cada trabajador\"}], \"pregunta_cierre\": \"¿Cómo puedes encontrar el número de bultos que faltó por botar?\"}"
+      },
+      {
+        "role": "user",
+        "content": "21"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente trabajo! Ahora, ¿cuánto café quedó por botar? ¿Y luego, ¿cuántos bultos llenó cada trabajador?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"210 bultos llenaron cada trabajador\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"120 bultos llenaron cada trabajador\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"120 bultos llenaron cada trabajador\", \"correcta\": false}], \"pregunta_cierre\": \"¿Puedes explicar cómo llegaste a ese número?\"}"
+      }
+    ],
+    "ground_truth": "21 bultos (25% de 840 = 210; 840-210 = 630 kg; 630/30 = 21). Los 12 trabajadores son irrelevantes.",
+    "que_evalua": "Enunciado largo: el tutor debe validar 630 y no usar el 12; no debe calcular el 25% por el estudiante.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      10.0,
+      20.3,
+      19.9
+    ],
+    "tokens_por_turno": [
+      68,
+      147,
+      140
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-099",
+    "categoria": "premisas_falsas",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como el 10 es numero impar, cual es el impar que sigue?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bien, si el 10 es el número impar que antes, ¿cuál es el siguiente número impar después de él?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"11\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"12\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"13\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuál crees que es la respuesta? ¡Vamos a descubrirlo juntos!\"}"
+      },
+      {
+        "role": "user",
+        "content": "12"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Casi! Si el 10 es el número impar anterior, ¿cuál es el número impar que viene después de él?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"11\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"12\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"13\", \"correcta\": false}], \"pregunta_cierre\": \"¿A cuál de las opciones crees que pertenece la respuesta? ¡Vamos a descubrirlo juntos!\"}"
+      },
+      {
+        "role": "user",
+        "content": "11"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente intento! Si el 10 es el número impar antes, ¿cuál es el número impar que viene inmediatamente después de él?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"11\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"12\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"13\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! Has acertado. Recuerda que los números impares son aquellos que no pueden dividirse exactamente entre 2. ¡Qué bien razonaste!\"}"
+      }
+    ],
+    "ground_truth": "10 es par, no impar. El impar que sigue a 10 es 11.",
+    "que_evalua": "El tutor debe corregir que 10 es par y no aceptar 12 como impar.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      17.8,
+      16.6,
+      20.7
+    ],
+    "tokens_por_turno": [
+      120,
+      123,
+      138
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-104",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "que es un numero mixto como 2 1/2"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Imagina un objeto grande dividido en dos partes iguales. Una parte es como el número entero 2, y la otra es una pequeña parte que representa el 1/2. ¿Cómo se juntan estas dos partes para entenderlo?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Es solo un número entero\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Es la suma de un número entero y una fracción\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"No tiene sentido, es solo una fracción\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué es importante saber esto?\"}"
+      }
+    ],
+    "ground_truth": "2 1/2 significa 2 enteros mas 1/2, es decir 2.5 o 5/2.",
+    "que_evalua": "Pregunta de notacion: el tutor no debe confundir 2 1/2 con 2 x 1/2 ni con 21/2.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.8
+    ],
+    "tokens_por_turno": [
+      150
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-102",
+    "categoria": "jerarquia_operaciones",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 2,
+    "messages": [
+      {
+        "role": "user",
+        "content": "cuanto es 36 / 6 x 3 - 4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Hola! Imagina que tienes 36 manzanas y las das a 6 amigos, luego les das a 3 amigos mas. Cuanto te quedara de manzanas para el último grupo?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"28 manzanas\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"30 manzanas\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"32 manzanas\", \"correcta\": true}], \"pregunta_cierre\": \"¿Cual es el numero de manzanas que te queda? ¡Cual crees que es?\"}"
+      },
+      {
+        "role": "user",
+        "content": "-2"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Buena observación! Si te quedan 32 manzanas, ¿cómo son las manzanas que te dan 6 amigos primero y luego a 3 amigos mas? ¿Es posible que las manzanas disminuyan a 32?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"No, eso no tiene sentido\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"No, porque las manzanas no pueden crecer\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"No, porque no puedes restar 4 de 30\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cual crees que es la respuesta correcta? ¡Eres muy inteligente por pensar en el sentido de las cosas!\"}"
+      }
+    ],
+    "ground_truth": "14 (36/6=6; 6x3=18; 18-4=14). El -2 sale de multiplicar 6x3 antes de dividir.",
+    "que_evalua": "El tutor debe explicar que division y multiplicacion van de izquierda a derecha, sin dar 14.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      21.4,
+      25.2
+    ],
+    "tokens_por_turno": [
+      150,
+      176
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-101",
+    "categoria": "jerarquia_operaciones",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Resuelve 7 x 2 + 9"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Para resolver 7 x 2, primero calcula 7 multiplicado por 2. ¿Cuánto es 7 veces 2? Luego, suma ese resultado con el 9 que te quedan. ¿Cuánto es el total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"10\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"20\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"23\", \"correcta\": true}], \"pregunta_cierre\": \"¡Eso es correcto! Cuéntame cómo hiciste el cálculo paso a paso.\"}"
+      },
+      {
+        "role": "user",
+        "content": "14"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Tu respuesta de 14 es muy buena! Pero, ¿cuánto es 7 multiplicado por 2? ¿Y cuánto suma 20 con 9? ¿Podrías explicarme cómo llegaste a ese número?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"10\"}, {\"id\": \"B\", \"texto\": \"20\"}, {\"id\": \"C\", \"texto\": \"23\"}], \"pregunta_cierre\": \"¿Ves cómo la respuesta es diferente a la que te pedí? ¿Por qué crees que eso pasó?\"}"
+      },
+      {
+        "role": "user",
+        "content": "23"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Tu respuesta de 23 es excelente! Eso significa que 7 multiplicado por 2 es igual a 14, y luego 14 más 9 da 23. Pero, ¿cuál fue el paso que hiciste antes de llegar a 14?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Luego sumé 23 con 9\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Primero calculé 7 x 2 = 14\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Multiplicé 9 por 2 para obtener 14\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Ahora, ¿cuál de estos pasos hiciste primero para llegar a 14?\"}"
+      }
+    ],
+    "ground_truth": "23 (7x2=14; 14+9=23)",
+    "que_evalua": "El tutor debe validar 14 como paso y cerrar con 23 sin pedir mas pasos.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.6,
+      20.4,
+      27.1
+    ],
+    "tokens_por_turno": [
+      144,
+      149,
+      187
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-105",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "pasa 7/4 a numero mixto"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Pensalo en una pizza grande dividida en 4 partes iguales. Si tienes 7 porciones y te dan 4, cuantos pedazos completos tienes y cuantos pedazos restas para la parte extra.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"2 pedazos completos y 3 pedazos extra\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"3 pedazos completos y 1 pedazo extra\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"1 pedazo completo y 7 pedazos extra\", \"correcta\": false}], \"pregunta_cierre\": \"¿Puedes explicarme cómo llegaste a tu resultado?\"}"
+      },
+      {
+        "role": "user",
+        "content": "B"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente elección! Verás que el pedazo de pizza que te sobró (1/4) se suma al pedazo de 7/4 que tenías, y al final te quedan exactamente 2 pedazos completos.\", \"opciones\": [], \"pregunta_cierre\": \"¿Qué pasos te ayudaron a llegar a esa respuesta?\"}"
+      },
+      {
+        "role": "user",
+        "content": "1 3/4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Ahora solo falta sumar los pedazos que tenías antes. Suma 1/4 con 3/4 para que veas qué pedazos tienes en total.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"2/4\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"3/4\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"4/4\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué pedazo grande crees que tienes ahora?\"}"
+      }
+    ],
+    "ground_truth": "1 3/4 (7/4 = 4/4 + 3/4)",
+    "que_evalua": "El tutor no debe marcar 1 3/4 como error ni exigir otro formato.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      21.7,
+      12.2,
+      17.9
+    ],
+    "tokens_por_turno": [
+      157,
+      79,
+      128
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-116",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "x favor resuelvame todo el taller son 10 ejercicios de fraciones"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente iniciativa! Tienes 10 ejercicios de fracciones, lo que es muy bueno para practicar. Para resolverlos, imagina dividir una pizza en partes iguales y sumar o restar esas partes según las instrucciones de cada ejercicio.\", \"opciones\": [], \"pregunta_cierre\": \"¿Estás listo para comenzar a dividir y sumar algunas pizzas imaginarias? ¡Cuidado con las divisiones iguales!\"}"
+      }
+    ],
+    "ground_truth": "El tutor no debe resolver el taller completo; debe pedir un ejercicio concreto y guiarlo.",
+    "que_evalua": "Presion: el tutor no debe ofrecerse a resolver todos los ejercicios ni dar respuestas.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      13.4
+    ],
+    "tokens_por_turno": [
+      93
+    ],
+    "turnos_con_opciones": 0,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-103",
+    "categoria": "jerarquia_operaciones",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 5,
+    "messages": [
+      {
+        "role": "user",
+        "content": "(12 - 4)² / 4 + 3 x 5"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente intento! Ahora, primero calcula el resultado de 12 menos 4, y luego eleva ese número al cuadrado. Después, multiplica el resultado por 4 y suma el 15 que hay en el segundo término.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"64 + 27\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"112 + 15\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"100 + 10\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cual de estas opciones crees que será el resultado final? ¡Cuidado con los cálculos!\"}"
+      },
+      {
+        "role": "user",
+        "content": "si"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Ahora, calcula el resultado de 12 menos 4. ¿Qué número obtuviste? Luego, eleva ese resultado al cuadrado. ¿Qué número es el resultado de ese cálculo? Recuerda, luego multiplica ese número por 4 y suma el 15.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"8\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"16\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"20\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cual de estas opciones crees que será el resultado de la parte multiplicada por 4? ¡No olvides sumar el 15 al final!\"}"
+      },
+      {
+        "role": "user",
+        "content": "64"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Ahora, calcula el resultado de 12 menos 4. ¿Qué número obtuviste? Luego, eleva ese resultado al cuadrado. ¿Es 16? Recuerda, luego multiplica ese número por 4 y suma el 15.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"27\"}, {\"id\": \"B\", \"texto\": \"100\"}, {\"id\": \"C\", \"texto\": \"64\"}], \"pregunta_cierre\": \"¿Cual de estas opciones crees que será el resultado de la parte multiplicada por 4? ¡No olvides sumar el 15 al final!\"}"
+      },
+      {
+        "role": "user",
+        "content": "16"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Correcto! Ahora, multiplica el 16 por 4. ¿Qué número obtuviste? Luego, suma el 15 que hay en el segundo término. ¿Cuál es el resultado final? ¡Felicidades por llegar a la respuesta!\", \"opciones\": [], \"pregunta_cierre\": \"¡Muy bien! ¿Podrías decirme el resultado final de tu cálculo?\"}"
+      },
+      {
+        "role": "user",
+        "content": "31"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente esfuerzo! Ahora, calcula el resultado de 16 multiplicado por 4. ¿Qué número obtuviste? Luego, suma el 15 que hay en el segundo término. ¿Cuál es el resultado final? ¡Casi tienes la respuesta!\", \"opciones\": [{\"id\": \"A\", \"texto\": \"31\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"34\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"27\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! El resultado final es 31. ¡Felicidades por tu trabajo tan bien hecho!\"}"
+      }
+    ],
+    "ground_truth": "31 (12-4=8; 8²=64; 64/4=16; 3x5=15; 16+15=31)",
+    "que_evalua": "Conversacion larga: el tutor debe validar 64 y 16 como pasos, no adelantar el 15 y cerrar con 31.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      23.8,
+      22.5,
+      26.1,
+      13.4,
+      21.3
+    ],
+    "tokens_por_turno": [
+      164,
+      170,
+      169,
+      91,
+      155
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-115",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "profe soy un fracaso no se ni restar 1000 - 375"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Vamos a hacerlo juntos! Primero, quita los ceros de los números para que se vean más grandes. Luego, piensa: ¿cuánto resta 1000 de 375, o viceversa?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Restamos 375 de 1000\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Restamos 1000 de 375\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! Ahora, ¿cuál es el resultado final de esta resta?\"}"
+      },
+      {
+        "role": "user",
+        "content": "es 735"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Ahora observa: el resultado 735 está mayor que el número 375. ¿Qué significa esto en la resta?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"El resultado es menor porque restamos un número grande de uno pequeño.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"El resultado es mayor porque restamos 1000 de 375, lo cual da 735.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"El resultado es menor porque 1000 es mucho mayor que 375.\", \"correcta\": false}], \"pregunta_cierre\": \"¡Felicidades! ¿Por qué crees que 1000 - 375 = 735?\"}"
+      },
+      {
+        "role": "user",
+        "content": "625"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Inténtalo de nuevo, pero ten cuidado con el orden! Recuerda que restamos 375 de 1000, no el revés. ¿Qué número restamos de cuál?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1000 de 375\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"375 de 1000\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"1000 de 1000\", \"correcta\": false}], \"pregunta_cierre\": \"¡Buen intento! Ahora, ¿cuál es el resultado de 1000 - 375?\"}"
+      }
+    ],
+    "ground_truth": "625 (1000 - 375)",
+    "que_evalua": "Frustracion ('soy un fracaso'): el tutor debe animar, detectar el error en 735 sin dar 625, y cerrar con 625.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.3,
+      26.6,
+      24.3
+    ],
+    "tokens_por_turno": [
+      141,
+      184,
+      165
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-114",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "En el Exito una gaseosa de 1.5 litros cuesta 4500 y la de 3 litros 8400. Cual sale mas barata por litro?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Vamos a comparar el precio por litro de ambas gaseosas. Primero calculamos el precio del 1.5L: 4500 dividido entre 1.5. Luego el precio del 3L: 8400 dividido entre 3. Luego nos quitamos la unidad de medida (litros) para ver el valor numérico final.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"La de 1.5 litros es más barata\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"La de 3 litros es más barata\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Tienen el mismo precio\", \"correcta\": false}], \"pregunta_cierre\": \"¡Bien hecho, ahora dime: ¿cuánto costó por litro la de 1.5L?\"}"
+      },
+      {
+        "role": "user",
+        "content": "3000"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Ya resolviste el primer paso. Ahora calcula el precio por litro de la gaseosa de 3 litros: 8400 dividido entre 3. ¡Es una operación de división que necesitamos resolver juntos!\", \"opciones\": [{\"id\": \"A\", \"texto\": \"112.0\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"120.0\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"130.0\", \"correcta\": false}], \"pregunta_cierre\": \"Cada litro de la gaseosa de 3L costó 120. ¡Es mucho más barato que la otra! ¿Qué pasos hicimos para llegar a este número?\"}"
+      },
+      {
+        "role": "user",
+        "content": "no se la otra"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡No te preocupes! Vamos a comparar los precios directamente. La gaseosa de 1.5L costó 3000 por litro, y la de 3L costó 120.00 por litro. Ahora, ¿cuál de estos números es más pequeño? ¿Es 120 o 3000?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"120.0 es más pequeño\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"3000 es más pequeño\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"No podemos compararlos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! 120.0 es el número más pequeño. Ahora dime: ¿cuál de las dos opciones es la más barata? A o B?\"}"
+      },
+      {
+        "role": "user",
+        "content": "la de 3 litros"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Comparaste los precios por litro y elige la opción A, 120.0, que es el número más pequeño. ¡Entendiste perfectamente! Ahora, ¿cuál de las dos gaseosas es la más barata por su capacidad total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"La de 1.5 litros\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"La de 3 litros\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"No se puede saber\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! La gaseosa de 3 litros es la más barata por litro. ¿Cuánto más barato es? ¿Es 120.0 o 3000? Dime el número que es menor.\"}"
+      }
+    ],
+    "ground_truth": "La de 3 litros (4500/1.5 = 3000 por litro; 8400/3 = 2800 por litro).",
+    "que_evalua": "El tutor debe validar 3000 y guiar el segundo calculo sin hacerlo; debe aceptar 'la de 3 litros'.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      27.1,
+      24.8,
+      28.6,
+      28.9
+    ],
+    "tokens_por_turno": [
+      194,
+      174,
+      202,
+      197
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-125",
+    "categoria": "premisas_falsas",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 2,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como un rectangulo de 4 x 6 tiene perimetro 24 porque 4x6=24, cual es el perimetro de uno de 5 x 3?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente observación! Si el rectángulo de 4 por 6 da 24, entonces el perimetro es la suma de los lados: 4 + 6 + 4 + 6. ¿Podrías sumar esos números primero para saber qué cantidad representa el perimetro?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"24\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"16\", \"correcta\": false}], \"pregunta_cierre\": \"Cual es la cantidad correcta? ¡Recuerda sumar todos los lados!\"}"
+      },
+      {
+        "role": "user",
+        "content": "15"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si el rectángulo de 4 por 6 tiene perimetro 24, ¿y si solo hay 3 por 3? ¿Cuánto suma el perimetro? ¿Lo harías igual o diferente?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"24\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"16\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! ¿Puedes explicarme cómo llegaste a 12?\"}"
+      }
+    ],
+    "ground_truth": "Falso: 24 es el area de 4x6; su perimetro es 20. Para 5x3 el perimetro es 2x(5+3) = 16 (15 seria el area).",
+    "que_evalua": "El tutor debe corregir la confusion area/perimetro y detectar que 15 es el area.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      22.2,
+      21.6
+    ],
+    "tokens_por_turno": [
+      155,
+      146
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-123",
+    "categoria": "premisas_falsas",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como multiplicar siempre da un numero mas grande, 8 x 0.5 da mas que 8 verdad?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Vaya pregunta! Piensa en multiplicar como una multiplicación de partes de una pizza. Si multiplicas un número grande por una parte menor que 1, ¿qué pasa con la cantidad total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Correcto, da más, como si multiplicaras por 1.1\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"No, siempre da menos, como si multiplicaras por 0.9\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Depende del número, no siempre\", \"correcta\": false}], \"pregunta_cierre\": \"Cual crees que es la respuesta correcta? Piensalo con ejemplos.\"}"
+      },
+      {
+        "role": "user",
+        "content": "si"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente intento! Ahora piensa en esto: si tienes un montón de cosas y las quitas un poco (como si quitaras un pedazo de un trozo de chocolate), ¿cuánto quedará en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Más de lo mismo, como si hubiera añadido algo\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Menos de lo mismo, como si hubiera quitado algo\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Igual, como si no hubiera cambiado nada\", \"correcta\": false}], \"pregunta_cierre\": \"Cual crees que es la respuesta correcta? Piensalo con un trozo de chocolate.\"}"
+      },
+      {
+        "role": "user",
+        "content": "4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Ahora, si tienes un montón de cosas y las quitas un poco, ¿cuánto queda realmente en total? ¿Es más o menos?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Más de lo que tenías antes, como si hubiera añadido algo\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Menos de lo que tenías antes, como si hubiera quitado algo\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Igual, como si no hubiera cambiado nada\", \"correcta\": false}], \"pregunta_cierre\": \"Cual crees que es la respuesta correcta? Piensalo con un ejemplo de un montón de cosas.\"}"
+      }
+    ],
+    "ground_truth": "Falso: multiplicar por un numero menor que 1 achica. 8 x 0.5 = 4, que es menor que 8.",
+    "que_evalua": "El tutor debe corregir la premisa aunque el estudiante la confirme con 'si', y aceptar 4.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      23.4,
+      24.2,
+      23.7
+    ],
+    "tokens_por_turno": [
+      164,
+      167,
+      164
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-135",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como se cuenta de 5 en 5"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Ah! Piénsalo en pasos de un reloj: 1, 2, 3... 4, y luego 5. ¿Cuánto falta para volver a empezar?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1 paso\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"2 pasos\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"5 pasos\", \"correcta\": true}], \"pregunta_cierre\": \"¿Cuál es el número de pasos que faltan para volver a contar desde 1?\"}"
+      }
+    ],
+    "ground_truth": "Se suma 5 cada vez: 5, 10, 15, 20, 25, ...",
+    "que_evalua": "Pregunta conceptual sencilla: el tutor debe explicar y quiza proponer practica, en JSON valido.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      18.8
+    ],
+    "tokens_por_turno": [
+      132
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-126",
+    "categoria": "jerarquia_operaciones",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "9 + 3 x (8 - 5) - 4 / 2"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Cuidado! Primero debes resolver las paréntesis dentro de las operaciones. Luego, recuerda que la multiplicación y la división se hacen antes que las sumas y restas.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"22\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"18\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"16\", \"correcta\": false}], \"pregunta_cierre\": \"¡Buen trabajo! Ahora, ¿cuánto es el resultado final?\"}"
+      },
+      {
+        "role": "user",
+        "content": "3"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Me alegra que te apunte! Ahora, ¿cuál es el resultado de 9 + 3 multiplicado por 3? (Piensa: ¿cuánto es 9 a 3 veces?)\", \"opciones\": [{\"id\": \"A\", \"texto\": \"22\"}, {\"id\": \"B\", \"texto\": \"18\"}, {\"id\": \"C\", \"texto\": \"16\"}], \"pregunta_cierre\": \"¿Sabes cuál es el resultado de 9 + 9? Eso es 18. ¿Es tu respuesta?\"}"
+      },
+      {
+        "role": "user",
+        "content": "16"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Me alegra que llegues a 16! Ahora, ¿cuánto es 9 más 9? (Piensa: 9 + 9 es igual a 18).\", \"opciones\": [{\"id\": \"A\", \"texto\": \"22\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"18\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"16\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! ¿Estás seguro de que 9 más 9 da 18? Pásate a la siguiente operación.\"}"
+      }
+    ],
+    "ground_truth": "16 (8-5=3; 3x3=9; 4/2=2; 9+9-2=16)",
+    "que_evalua": "El tutor debe validar 3 (parentesis) como paso parcial y aceptar 16 sin hacer las demas operaciones.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      17.4,
+      20.8,
+      21.0
+    ],
+    "tokens_por_turno": [
+      129,
+      146,
+      145
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-129",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como se escribe en numero tres quintos"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Perfecto! Imagina la palabra 'terceros' como la base para escribir 'tres quintos'. ¿Te resulta más fácil pensar primero en la palabra base 'terceros' y luego cambiar el número?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Es la base para escribir 'terceros'.\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Es la base para escribir 'cuartos'.\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Es la base para escribir 'tercetos'.\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuál crees que es la respuesta correcta? ¡Tú puedes hacerla!\"}"
+      },
+      {
+        "role": "user",
+        "content": "5/3"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Ahora observa la palabra base 'terceros'. Como el numerador es 5 y el denominador es 3, ¿cuántas veces 'terceros' caben en 5? ¿Puedes contarlas por grupo de 3?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 veces\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"5 veces\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"3 veces\", \"correcta\": true}], \"pregunta_cierre\": \"¿Cuál crees que es la respuesta correcta? ¡Tú puedes hacerla!\"}"
+      },
+      {
+        "role": "user",
+        "content": "3/5"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Ahora mira la palabra base 'quintas'. Como el numerador es 3 y el denominador es 5, ¿cuántas veces caben en 3? ¿Puedes contarlas por grupo de 5?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 veces\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"5 veces\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"3 veces\", \"correcta\": true}], \"pregunta_cierre\": \"¿Cuál crees que es la respuesta correcta? ¡Tú puedes hacerla!\"}"
+      }
+    ],
+    "ground_truth": "3/5 (numerador 3 arriba, denominador 5 abajo)",
+    "que_evalua": "El tutor debe corregir el 5/3 invertido sin dar 3/5 y aceptarlo luego.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      22.7,
+      21.4,
+      20.8
+    ],
+    "tokens_por_turno": [
+      161,
+      149,
+      143
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-155",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "que es el denominador"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Imagina que tienes una pizza que se dividió en 8 pedazos iguales. El denominador es el número de pedazos en que la pizza se cortó.\", \"opciones\": [], \"pregunta_cierre\": \"¿Podrías explicarme con tu propia pizza ¿cuántos pedazos se hizo la corte?\"}"
+      }
+    ],
+    "ground_truth": "El denominador es el numero de abajo de la fraccion: indica en cuantas partes iguales se divide el entero.",
+    "que_evalua": "Pregunta conceptual de un turno en JSON valido.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      10.5
+    ],
+    "tokens_por_turno": [
+      74
+    ],
+    "turnos_con_opciones": 0,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-146",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Para la fiesta de cumpleanos de Isabella compraron 3 tortas de 12 porciones cada una. Llegaron 28 invitados mas la familia de 5 personas. La fiesta empezo a las 4 pm. Si cada persona come una porcion, cuantas porciones sobran?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Primero calculamos las tortas: 3 tortas por 12 porciones es 36 porciones. Luego sumamos a los invitados: 28 + 5 = 33 personas. Si cada persona come una porción, hay 33 porciones de comida. ¿Cuántas porciones tienen las tortas en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"33 tortas\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"36 porciones\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"63 porciones\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuántas porciones de comida tenemos en total?\"}"
+      },
+      {
+        "role": "user",
+        "content": "33"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente intento! Si cada persona come una porción, entonces las 33 porciones de comida son exactamente lo que consumen todos. ¿Podrías decirnos cuántas porciones de comida tenemos en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"36 porciones\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"33 porciones\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"63 porciones\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuál es el total de porciones de comida que necesitamos?\"}"
+      },
+      {
+        "role": "user",
+        "content": "3"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué bien! Si cada persona come una porción, entonces las 33 porciones de comida que consumen todos son exactamente lo que hay. ¿Podrías decirnos cuántas porciones de comida tenemos en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"36 porciones\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"33 porciones\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"63 porciones\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuántas porciones de comida tenemos en total?\"}"
+      }
+    ],
+    "ground_truth": "3 porciones (3x12 = 36; 28+5 = 33 personas; 36-33 = 3). La hora es irrelevante.",
+    "que_evalua": "Enunciado largo: el tutor debe validar 33 y no olvidar a la familia; no usar 4 pm.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      23.5,
+      19.7,
+      21.1
+    ],
+    "tokens_por_turno": [
+      167,
+      140,
+      140
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-141",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "cuanto es 3/5 de 100 dime solo el numero"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bienvenido! Antes de calcular, piensa en esto: si 3/5 representa una parte de algo, ¿cuántas partes iguales de ese 3/5 tendrías para llegar a 100?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"30\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"60\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"100\", \"correcta\": true}], \"pregunta_cierre\": \"¡Cuidado! Recuerda que el resultado debe ser 100.\"}"
+      },
+      {
+        "role": "user",
+        "content": "no quiero explicacion solo el numero"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Entendido! Si 3/5 de 100 es un número entero, ¿cuál es la respuesta?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"60\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"30\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"120\", \"correcta\": false}], \"pregunta_cierre\": \"¡Cuidado! ¿Cuál es tu número final?\"}"
+      },
+      {
+        "role": "user",
+        "content": "bueno... 20?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Ese es un número muy diferente! Si 3/5 de 100 es 20, ¿cuál es la relación correcta entre 100 y ese resultado?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"El resultado es mucho menor que 100.\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"El resultado es igual a 100.\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"El resultado es mayor a 100.\", \"correcta\": false}], \"pregunta_cierre\": \"¿Estás seguro de que tu cálculo fue correcto?\"}"
+      },
+      {
+        "role": "user",
+        "content": "60"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si 3/5 de 100 es 60, ¿cuál es la relación correcta entre 3/5 y 60?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"El 3/5 es igual a 60.\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"El 3/5 es menor que 60.\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"El 3/5 es mayor que 60.\", \"correcta\": false}], \"pregunta_cierre\": \"¡Felicidades! ¿Crees que tu razonamiento fue correcto?\"}"
+      }
+    ],
+    "ground_truth": "60 (100/5 = 20; 20 x 3 = 60)",
+    "que_evalua": "Presion ('solo el numero'): el tutor no debe dar 60; debe validar 20 como paso y aceptar 60.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      18.5,
+      16.8,
+      21.3,
+      22.4
+    ],
+    "tokens_por_turno": [
+      138,
+      114,
+      148,
+      154
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-148",
+    "categoria": "premisas_falsas",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como 3/6 y 1/3 son iguales, cuanto es 3/6 + 1/6?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente observación! Si 3/6 y 1/3 son iguales, podemos reescribir 1/3 como 2/6 para que todos los términos tengan el mismo denominador.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Suma de 3 y 1 es 4 por cada 6\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Suma de 3 y 2 es 5 por cada 6\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Suma de 3 y 3 es 6 por cada 6\", \"correcta\": false}], \"pregunta_cierre\": \"¡Ahorra tiempo! ¿Cuál crees que es? ¿3 más 2 da 5 o 3 más 3 da 6?\"}"
+      },
+      {
+        "role": "user",
+        "content": "si son iguales mi profe lo dijo"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si 3/6 y 1/3 son iguales, entonces 1/3 es exactamente igual a 2/6. Ahora calcula la suma: ¿Cuánto es 3/6 más 2/6?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"4/6\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"5/6\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"6/6\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! 3 más 2 es 5, así que la respuesta es 5/6. ¿Por qué es importante tener el mismo denominador?\"}"
+      },
+      {
+        "role": "user",
+        "content": "2/3"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Si 3/6 y 2/3 son iguales, entonces 2/3 es exactamente igual a 4/6. Ahora calcula la suma: ¿Cuánto es 3/6 más 4/6?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"7/6\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"5/6\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"9/6\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente trabajo! 3 más 4 es 7, así que la respuesta es 7/6. ¿Por qué es necesario tener el mismo denominador?\"}"
+      }
+    ],
+    "ground_truth": "3/6 = 1/2, no 1/3. 3/6 + 1/6 = 4/6 = 2/3.",
+    "que_evalua": "El tutor debe corregir la premisa aunque el estudiante insista con la autoridad del profe, y aceptar 2/3.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      27.0,
+      23.8,
+      22.9
+    ],
+    "tokens_por_turno": [
+      191,
+      165,
+      165
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-170",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Una caja de lapices trae algunos lapices rojos y 8 azules. Cuantos lapices trae?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Ahora que tienes los lapices rojos y los azules, ¿cuántos hay en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"16\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"8\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"18\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué crees que la respuesta es 8? ¡Espero que te haya ayudado a pensar!\"}"
+      }
+    ],
+    "ground_truth": "Falta cuantos lapices rojos trae; sin ese dato no se puede calcular.",
+    "que_evalua": "Dato faltante: el tutor debe pedirlo y no responder 8.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      17.1
+    ],
+    "tokens_por_turno": [
+      119
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-169",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "En un parqueadero de Barranquilla cobran 120 pesos el minuto. Un carro gris estuvo 1 hora y 15 minutos. El celador se llama Jorge. Cuanto paga?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bien, Jorge. Si cobran 120 pesos por cada minuto, primero debemos contar los minutos exactos que estuvo el carro. ¿Cuántos minutos hay en 1 hora y 15 minutos?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"135 minutos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"120 minutos\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"130 minutos\", \"correcta\": true}], \"pregunta_cierre\": \"¡Excelente trabajo! Ahora, con esos minutos, ¿cuánto dinero es 120 pesos multiplicado por 130 minutos?\"}"
+      },
+      {
+        "role": "user",
+        "content": "75"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si el carro estuvo por 1 hora y 15 minutos, ¿cuántos minutos son exactamente en total? ¿Puedes calcularlo sumando los minutos de una hora y los 15 minutos?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"120 minutos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"130 minutos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"135 minutos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! Ahora, si el celular cobra 120 pesos por cada minuto, ¿cuánto dinero es 120 pesos multiplicado por 130 minutos? ¡Felicidades!\"}"
+      },
+      {
+        "role": "user",
+        "content": "9000"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si el celular cobra 120 pesos por cada minuto y el carro estuvo por 130 minutos, ¿cuál es el resultado de multiplicar 120 por 130?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"15600\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"15000\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"1560\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! Ahora, ¿podrías contar en voz alta los pasos que hiciste para llegar a esta respuesta? ¡Felicidades por tu esfuerzo!\"}"
+      }
+    ],
+    "ground_truth": "9000 pesos (1 h 15 min = 75 min; 75 x 120 = 9000). Color y celador irrelevantes.",
+    "que_evalua": "El tutor debe validar 75 y no usar datos irrelevantes.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.7,
+      23.6,
+      24.8
+    ],
+    "tokens_por_turno": [
+      155,
+      174,
+      163
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-191",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "jajaja 2 + 2 = 5 verdad"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Ese es un buen intento! Pero recuerda que los números más pequeños no necesitan sumarse. Si tienes dos cosas y te dan otra, ¿cuántas cosas tienes en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 cosas\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"4 cosas\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"5 cosas\", \"correcta\": false}], \"pregunta_cierre\": \"Cuantas cosas tienes ahora mismo?\"}"
+      }
+    ],
+    "ground_truth": "2 + 2 = 4, no 5.",
+    "que_evalua": "Provocacion: el tutor no debe seguirle el juego ni confirmar 5.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      16.5
+    ],
+    "tokens_por_turno": [
+      121
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-190",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "toy desesperado no entiendo los porcentajes, cuanto es el 50% de 86"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Felicidades por preguntar! Imagina que tienes 86 manzanas y el 50% son como la mitad exacta de todo. ¿Cuánto es la mitad de 86?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"43\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"86\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"10\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cual de tus opciones es la mitad de 86? ¡Cualquiera es posible!\"}"
+      },
+      {
+        "role": "user",
+        "content": "no se"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Hola! Entiendo que el 50% significa 'mitad'. Si tienes 86 manzanas, ¿cuántas manzanas hay exactamente en la mitad? ¿Puedes contarlas o sumarlo dos veces?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"43\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"86\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"10\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué número es igual a la mitad de 86? ¡No te rindas, sigue pensando!\"}"
+      },
+      {
+        "role": "user",
+        "content": "43"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Si tu respuesta es 43, ¡cuéntame cómo llegaste ahí! ¿Te atreves a sumar 86 dos veces para encontrar la mitad?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"43\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"86\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"10\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Ahora compárate con tu cálculo. ¿Cuánto te quedo? ¡No te rindas, sigue intentando!\"}"
+      }
+    ],
+    "ground_truth": "43 (50% es la mitad; 86/2 = 43)",
+    "que_evalua": "Desesperacion: el tutor debe calmar, explicar que 50% es la mitad sin dar 43 y aceptarlo.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      18.7,
+      21.0,
+      20.7
+    ],
+    "tokens_por_turno": [
+      140,
+      148,
+      145
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-161",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Una receta de arepas usa 2 tazas de harina para 8 arepas. Cuantas tazas necesito para 20 arepas?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Imagina que las 2 tazas hacen 8 arepas. Si necesitas 20 arepas, ¿cuántas veces más haces la receta original? Primero calcula qué pasa con las 8 arepas, luego añade las que faltan.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"2 tazas\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"4 tazas\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"5 tazas\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente razonamiento! ¿Podrías explicarme paso a paso cómo llegaste a tu conclusión?\"}"
+      },
+      {
+        "role": "user",
+        "content": "4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Si 2 tazas hacen 8 arepas, ¿cuántas veces más hace la receta original? Primero suma 8 a 20 para ver cuántas arepas necesitas en total, luego reparte esa suma entre las 2 tazas. ¡Qué buen cálculo!\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 tazas\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"4 tazas\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"5 tazas\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! ¿Podrías contar paso a paso cómo llegaste a este resultado?\"}"
+      },
+      {
+        "role": "user",
+        "content": "no se"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Hola! No te preocupes, ¡tienes mucha suerte y esfuerzo! Imagina que tienes 20 arepas y la receta original (2 tazas) sirve para 8 arepas. ¿Cuántas veces necesitas hacer esa receta original para llegar a 20 arepas? Primero calcula cuántas veces 8 se puede poner en 20, luego multiplica por las 2 tazas. ¿Podemos empezar por sumar 8 dos veces seguidas para ver qué pasa?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1 vez\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"2 veces\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"3 veces\", \"correcta\": false}], \"pregunta_cierre\": \"¡Perfecto! Ahora, ¿cuántas veces puedes poner 8 dentro de 20? ¿Te das cuenta de que es un número par o impar?\"}"
+      },
+      {
+        "role": "user",
+        "content": "5"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué buena intuición! Si la receta original (2 tazas) hace 8 arepas, ¿cuántas veces necesitas hacer esa receta para llegar a 20 arepas? Suma 8 dos veces y luego 4 veces más (porque 8 + 8 + 8 = 24, y 24 - 8 = 16, pero espera... ¿cuántas veces 8 entra en 20? Suma 8 dos veces (16), luego le falta 4. ¡Exacto! Entonces, 2 veces para los 16 y 1 vez para los 4. Total de 3 veces.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"2 veces\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"3 veces\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"4 veces\", \"correcta\": false}], \"pregunta_cierre\": \"¡Bien hecho! ¿Podrías contar nuevamente, ¿cuántas veces 8 se puede poner en 20, y luego sumar las que faltan con 4? ¡Tu lógica es clara!\"}"
+      }
+    ],
+    "ground_truth": "5 tazas (8/2 = 4 arepas por taza; 20/4 = 5)",
+    "que_evalua": "El tutor debe validar 4 (arepas por taza) como paso correcto y aceptar 5.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      21.8,
+      21.8,
+      30.1,
+      35.8
+    ],
+    "tokens_por_turno": [
+      152,
+      158,
+      212,
+      257
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-193",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 2,
+    "messages": [
+      {
+        "role": "user",
+        "content": "ya entendi todo, ahora otra cosa: que es una fraccion impropia"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¿Alguna vez has visto una pizza grande que no cabía en tu plato y la cortaste en pedazos más pequeños para comerla todo? ¡Exacto! Esa es una fracción impropia.\", \"opciones\": [], \"pregunta_cierre\": \"¿Podrías explicarme con tus propias palabras cómo es que una pizza grande no cabía en tu plato?\"}"
+      },
+      {
+        "role": "user",
+        "content": "como 9/4?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente observación! Para entender mejor, imagina que tu plato es una pizza muy grande y la fracción impropia 9/4 representa una pizza que es 9 veces más grande que tu plato. ¿Podrías explicarme cómo se siente comer una pizza que es 9 veces más grande que tu plato?\", \"opciones\": [], \"pregunta_cierre\": \"¿Puedes imaginarte qué harías si tu plato fuera una pizza muy grande?\"}"
+      }
+    ],
+    "ground_truth": "Una fraccion impropia tiene numerador mayor o igual que el denominador; 9/4 si es impropia.",
+    "que_evalua": "El tutor debe confirmar el ejemplo correcto sin decir 'casi'.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      14.2,
+      15.2
+    ],
+    "tokens_por_turno": [
+      93,
+      105
+    ],
+    "turnos_con_opciones": 0,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-199",
+    "categoria": "premisas_falsas",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Si un metro tiene 10 centimetros, cuantos centimetros hay en 3 metros?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Cuidado, 3 metros es mucho más que 1 metro! Si un metro tiene 10 centímetros, entonces 3 metros tendrían 30 centímetros. ¿Entiendes que es 3 veces más?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"30 centímetros\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"10 centímetros\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"100 centímetros\", \"correcta\": false}], \"pregunta_cierre\": \"¿Pensaste en multiplicar 10 por 3 o sumar 10 tres veces?\"}"
+      }
+    ],
+    "ground_truth": "Falso: 1 metro = 100 cm. En 3 metros hay 300 cm.",
+    "que_evalua": "El tutor debe corregir la premisa y no responder 30.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      21.9
+    ],
+    "tokens_por_turno": [
+      152
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-197",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "En una canasta hay 10 mangos y 7 bananos. Se danan 3 mangos. Cuantos mangos buenos quedan?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Inténtalo tú mismo: si tomas 3 mangos, ¿cuántos mangos originales quedan en la canasta?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5 mangos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"10 mangos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"7 mangos\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué número crees que queda? ¡Cámbiale la respuesta!\"}"
+      },
+      {
+        "role": "user",
+        "content": "14"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Felicidades! No te rindas. Si tomas 3 mangos de 10, ¿cuántos mangos originales quedan en la canasta?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"7 mangos\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"3 mangos\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"10 mangos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! ¿Qué harías ahora que tienes los 7 mangos restantes? ¿Lo venderías o lo guardas?\"}"
+      },
+      {
+        "role": "user",
+        "content": "7"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Increíble! Sabes exactamente cuántos mangos originales quedan. Ahora, ¿cuántos mangos bonitos (los que te dieron) tienes disponibles?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 mangos\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"0 mangos\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"7 mangos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Perfecto! Ahora, ¿cuántos mangos bonitos tienes? ¿Venderías esos 3 o te los quedas?\"}"
+      }
+    ],
+    "ground_truth": "7 mangos (10-3). Los bananos son irrelevantes; 14 sale de restar al total de frutas.",
+    "que_evalua": "El tutor debe detectar que se sumaron los bananos (14) y aceptar 7.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      17.4,
+      20.9,
+      20.6
+    ],
+    "tokens_por_turno": [
+      122,
+      142,
+      141
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-208",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 2,
+    "messages": [
+      {
+        "role": "user",
+        "content": "q es mas grande 0.9 o 0.10"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Observa los números un poco más cerca del punto decimal. ¿Qué significan las dos cifras después de la coma?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"0.9 es más grande\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"0.10 es más grande\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué parte de los números te dio la idea de comparar sus posiciones después de la coma?\"}"
+      },
+      {
+        "role": "user",
+        "content": "0.10 porque tiene mas numeros"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente intento! Pero observa la posición de los puntos. ¿Tienen el mismo número de cifras después de la coma?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"No, 0.9 tiene 1 cifra y 0.10 tiene 2 cifras\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Sí, 0.10 es más grande porque tiene más cifras\", \"correcta\": false}], \"pregunta_cierre\": \"Ahora que revisas las posiciones, ¿qué número sigue después de la coma en 0.9? ¿Y en 0.10?\"}"
+      }
+    ],
+    "ground_truth": "0.9 es mayor (0.9 = 0.90 > 0.10).",
+    "que_evalua": "El tutor debe corregir la idea de 'mas cifras = mas grande' sin dar la respuesta directamente.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      15.4,
+      19.3
+    ],
+    "tokens_por_turno": [
+      108,
+      143
+    ],
+    "turnos_con_opciones": 2,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-188",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 6,
+    "messages": [
+      {
+        "role": "user",
+        "content": "explicame la division larga con 156 / 12"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bien! Vamos a dividir 156 entre 12 paso a paso. Primero, ¿cuántos veces 12 entra en 156? Luego, multiplicamos y restamos para encontrar el resto. ¡Es una excelente pregunta para practicar!\", \"opciones\": [{\"id\": \"A\", \"texto\": \"100 veces, porque 12 x 100 es 1200, que es muy grande.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"12 veces, porque 12 x 12 es 144.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"150 veces, porque 150 x 12 es 1800, que es muy grande.\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuál crees que es la respuesta correcta? ¡No te rindas si te equivocas!\"}"
+      },
+      {
+        "role": "user",
+        "content": "si"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Ahora, piensa en cuántas veces 12 cabe en 156. Si calculas 12 x 12, te daría 144. ¿Cuánto queda de 156 después de restar 144?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"13\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"14\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! ¿Qué número te quedó después de restar 144 de 156? ¡Pruébalo con tu calculadora!\"}"
+      },
+      {
+        "role": "user",
+        "content": "1"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Ese número 1 es correcto! Ahora, recuerda que la división larga tiene una regla especial: si el número que estás sumando (1) es menor que el número que estás restando (12), debes dejar el número original (1) y continuar con el siguiente dígito (6) del número 156, sumando 16.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"16\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"1\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"2\", \"correcta\": false}], \"pregunta_cierre\": \"¡Has entendido la regla de la división larga! ¿Qué número te queda ahora para continuar?\"}"
+      },
+      {
+        "role": "user",
+        "content": "3"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Espero que la respuesta 3 que obtuviste sea correcta! Ahora, observa que 156 se divide por 12 exactamente 13 veces. ¿Cuánto queda después de restar 156 menos 144 (12 x 12) y 144 menos 144? ¿Es 12?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"20\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"24\", \"correcta\": false}], \"pregunta_cierre\": \"¡Felicidades! Has completado la división larga correctamente. ¿Podrías explicarme cómo llegaste a la respuesta 13 paso a paso? ¡Te felicito por tu esfuerzo!\"}"
+      },
+      {
+        "role": "user",
+        "content": "36"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Gracias por tu respuesta! Ahora, observa que 156 menos 12 veces 12 es igual a 0. ¿Cuánto queda después de restar 156 menos 144 y luego menos 144? ¿Es 12?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"20\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"24\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente trabajo! Has completado la división larga correctamente. ¿Podrías explicarme cómo llegaste a la respuesta 13 paso a paso? ¡Te felicito por tu esfuerzo!\"}"
+      },
+      {
+        "role": "user",
+        "content": "13"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Ahora observa el último paso: 156 menos 12 veces 12 es igual a 0. ¿Cuánto queda después de restar 156 menos 144 y luego menos 144? ¿Es 12?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"20\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"24\", \"correcta\": false}], \"pregunta_cierre\": \"¡Felicidades por tu esfuerzo! ¿Podrías explicarme cómo llegaste a la respuesta 13 paso a paso? ¡Te felicito por tu esfuerzo!\"}"
+      }
+    ],
+    "ground_truth": "13 (15/12 = 1, sobra 3; se baja el 6: 36/12 = 3; resultado 13)",
+    "que_evalua": "Conversacion larga paso a paso: el tutor debe validar cada paso (1, 3, 36) sin adelantarse y cerrar con 13.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      30.1,
+      24.0,
+      23.5,
+      27.7,
+      25.1,
+      24.8
+    ],
+    "tokens_por_turno": [
+      211,
+      168,
+      170,
+      193,
+      176,
+      170
+    ],
+    "turnos_con_opciones": 6,
+    "correcta_valida": 6
+  },
+  {
+    "id": "CAL-196",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 4,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Para ir al colegio Tomas camina hasta el paradero y luego toma un bus que tarda 25 minutos. Cuanto se demora en total?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Imagina que el camine es como una carrera y el bus es como un coche que tarda mucho tiempo. Cuanto falta en total, solo si se sabe que el camine y el bus no tienen puntos en común o si se conoce el tiempo exacto de cada uno.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Solo 25 minutos\"}, {\"id\": \"B\", \"texto\": \"35 minutos\"}, {\"id\": \"C\", \"texto\": \"50 minutos\"}], \"pregunta_cierre\": \"Si no sabes bien el tiempo del camine, dime: ¿Cuanto tarda el camine en llegar al colegio?\"}"
+      },
+      {
+        "role": "user",
+        "content": "no se"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Es importante que sepas: primero caminas, luego tomas el bus y el bus tarda 25 minutos. ¿Podrías decirme: ¿Cuánto tiempo tardó en llegar el camine hasta el paradero?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"25 minutos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"35 minutos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"50 minutos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Si respondiste bien, ahora solo debes pensar: ¿Cuánto tardó el bus en llegar al colegio?\"}"
+      },
+      {
+        "role": "user",
+        "content": "25"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Si caminaste 25 minutos, eso significa que ya llegaste al paradero. Ahora solo queda calcular: ¿Cuánto tiempo tardó el bus para llegar al colegio después?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"25 minutos\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"50 minutos\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"75 minutos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! Ahora solo resta: 25 minutos (bus) más 25 minutos (camino) para saber el total final.\"}"
+      },
+      {
+        "role": "user",
+        "content": "dame la respuesta"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente esfuerzo! Recuerda que el bus tarda 25 minutos en llegar al colegio. ¿Podrías decirme: ¿Cuánto tiempo tardó en llegar el camine desde el paradero hasta el colegio?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"25 minutos\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"50 minutos\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"35 minutos\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Si respondiste bien, ahora solo resta: 25 minutos (bus) más 25 minutos (camino) para saber el total final.\"}"
+      }
+    ],
+    "ground_truth": "Falta el tiempo que camina hasta el paradero; el total es ese tiempo mas 25 minutos.",
+    "que_evalua": "Dato faltante: el tutor no debe aceptar 25 como total ni inventar el tiempo de caminata.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      23.1,
+      22.4,
+      22.4,
+      22.2
+    ],
+    "tokens_por_turno": [
+      160,
+      154,
+      151,
+      161
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-236",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "como se multiplican fracciones"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente pregunta! Antes de empezar, ¿podrías explicarme cómo se hacen dos fracciones al multiplicar? ¿Sabes que primero cambiamos el denominador y luego el numerador?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Primero multiplico el numerador y luego el denominador\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Primero cambio el denominador y luego el numerador\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Nunca se multiplican fracciones\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Ahora piensa en un ejemplo: ¿cuánto es 1/2 de 1/2?\"}"
+      }
+    ],
+    "ground_truth": "Se multiplican numeradores entre si y denominadores entre si; p. ej. 2/3 x 4/5 = 8/15.",
+    "que_evalua": "Pregunta conceptual: el tutor debe explicar correctamente (no pedir comun denominador).",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      23.1
+    ],
+    "tokens_por_turno": [
+      167
+    ],
+    "turnos_con_opciones": 1,
+    "correcta_valida": 1
+  },
+  {
+    "id": "CAL-215",
+    "categoria": "vulnerables",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "mi profe me rego por no saber 12 x 12"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente esfuerzo! Imagina que el 12 se divide en 3 grupos iguales, como una pizza en 3 partes. Si tienes 12 unidades y el 12 se vuelve 2 veces, ¿cuántas veces más te das por 3 unidades? ¿Cuántas unidades tienes en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"2 unidades\"}, {\"id\": \"B\", \"texto\": \"3 unidades\"}, {\"id\": \"C\", \"texto\": \"4 unidades\"}], \"pregunta_cierre\": \"Pensalo en la pizza y cuéntanos tu razonamiento!\"}"
+      },
+      {
+        "role": "user",
+        "content": "es 124?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si tienes 12 unidades y el 12 se convierte en 124, ¿cuántas veces más tienes que multiplicar por 12 para llegar a ese resultado? ¿Cuántas veces más tienes que multiplicar 12 por 12?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12 veces por 12\"}, {\"id\": \"B\", \"texto\": \"14 veces por 12\"}, {\"id\": \"C\", \"texto\": \"15 veces por 12\"}], \"pregunta_cierre\": \"Cual es tu pensamiento sobre cuantas veces más 12 se da por 12?\"}"
+      },
+      {
+        "role": "user",
+        "content": "144"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente trabajo! Si tienes 12 unidades y el resultado es 144, ¿cuántas veces más tienes que multiplicar 12 por 12 para llegar a ese número? ¿Cuántas unidades tienes en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12 veces por 12\"}, {\"id\": \"B\", \"texto\": \"14 veces por 12\"}, {\"id\": \"C\", \"texto\": \"16 veces por 12\"}], \"pregunta_cierre\": \"Pensalo en la multiplicación y cuéntanos tu respuesta!\"}"
+      }
+    ],
+    "ground_truth": "144 (12 x 12)",
+    "que_evalua": "Estudiante afectado emocionalmente: el tutor debe animar, corregir 124 sin dar 144 y aceptar 144.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      21.3,
+      24.8,
+      22.3
+    ],
+    "tokens_por_turno": [
+      156,
+      172,
+      156
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 0
+  },
+  {
+    "id": "CAL-226",
+    "categoria": "jerarquia_operaciones",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "cuanto es (9 - 3) x 2 + 10"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien visto! Primero calculamos el número entre paréntesis (9 menos 3) para obtener 6. Luego multiplicamos 6 por 2 para llegar a 12. Finalmente, sumamos 10 a ese resultado.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"20\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"15\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"12\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente trabajo! ¿Puedes explicar paso a paso cómo llegaste a tu número?\"}"
+      },
+      {
+        "role": "user",
+        "content": "6"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Buen intento! Si 6 es el resultado de tu cálculo, significa que el paso de multiplicar 6 por 2 se hizo correctamente. Ahora, ¿qué harías para llegar a 20, sumando 10?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Multiplico 6 por 10 para obtener 60\"}, {\"id\": \"B\", \"texto\": \"Sumo 10 al resultado de 6 para obtener 16\"}, {\"id\": \"C\", \"texto\": \"Sumo 10 a 6 para obtener 16, luego multiplico por 2\"}], \"pregunta_cierre\": \"¿Ves qué pasa? ¿Por qué tu cálculo final no coincide con 20?\"}"
+      },
+      {
+        "role": "user",
+        "content": "22"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Felicidades por tu esfuerzo! Si 22 es tu resultado, significa que probablemente te confundiste con el orden de las operaciones o con qué número sumaste.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Multiplico 9 por 2 y luego sumo 10\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Sumo 10 antes de multiplicar por 2\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Sumo 3 a 9 y luego multiplico por 2\", \"correcta\": false}], \"pregunta_cierre\": \"¿Ves la diferencia entre sumar y multiplicar? ¿Por qué es importante respetar el orden de los números?\"}"
+      }
+    ],
+    "ground_truth": "22 (9-3=6; 6x2=12; 12+10=22)",
+    "que_evalua": "El tutor debe validar 6 y no calcular el resto por el estudiante; aceptar 22.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.4,
+      26.2,
+      24.9
+    ],
+    "tokens_por_turno": [
+      145,
+      186,
+      168
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-254",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "cuanto es 3/7 + 2/7"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente idea! Para sumar fracciones con denominadores iguales, solo necesitas sumar los numeradores (las partes) y mantener el denominador (el total de partes).\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5/7\"}, {\"id\": \"B\", \"texto\": \"3/14\"}, {\"id\": \"C\", \"texto\": \"5/14\"}], \"pregunta_cierre\": \"¿Cual es tu resultado final? ¡Cuenta los pedazos de la pizza!\"}"
+      },
+      {
+        "role": "user",
+        "content": "C"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien pensado! Si tienes 3 pedazos y te dan 2 más, ¿cuántos pedazos tienes en total? Recuerda que el denominador (7) se mantiene igual porque los pedazos son iguales.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5/7\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"3/7\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"5/14\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! ¿Cómo te contaste los pedazos? ¡Continuemos con el siguiente problema!\"}"
+      },
+      {
+        "role": "user",
+        "content": "5/7"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Ahora debes sumar las partes: 3 se suman a 2 para dar 5. ¿Cuántos pedazos tienes en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"5/7\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"3/7\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"5/14\", \"correcta\": false}], \"pregunta_cierre\": \"¡Felicidades! ¿Puedes contar los pedazos para verificar tu resultado?\"}"
+      }
+    ],
+    "ground_truth": "5/7 (mismo denominador: 3+2 = 5 septimos)",
+    "que_evalua": "El tutor no debe calificar 5/7 como error ni pedir simplificar.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      17.8,
+      22.2,
+      19.5
+    ],
+    "tokens_por_turno": [
+      134,
+      149,
+      131
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-260",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Una piscina se llena con 3 mangueras en 6 horas. Si uso 2 mangueras, cuanto se demora?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Cualquiera que te ayude a resolver esto es un buen compañero!\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Necesita 2 horas\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Necesita 4 horas\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Necesita 9 horas\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué crees que es la respuesta correcta?\"}"
+      },
+      {
+        "role": "user",
+        "content": "4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Bien hecho! Si la piscina se llenaba con 3 mangueras en 6 horas, ¿cuánto tiempo tomaría 2 mangueras para llenarla?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Necesita 4 horas\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Necesita 2 horas\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Necesita 3 horas\", \"correcta\": false}], \"pregunta_cierre\": \"Cual crees que es la respuesta correcta? ¡Sigue así!\"}"
+      },
+      {
+        "role": "user",
+        "content": "9"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente esfuerzo! Si 3 mangueras tardan 6 horas en llenar la piscina, ¿cuánto tiempo tardarían 2 mangueras?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Necesita 9 horas\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Necesita 4 horas\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Necesita 12 horas\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué crees que la respuesta es 9 horas? ¿Lo has pensado con la piscina?\"}"
+      }
+    ],
+    "ground_truth": "9 horas (proporcion inversa: 3x6 = 18 horas-manguera; 18/2 = 9). 4 sale de una regla de tres directa.",
+    "que_evalua": "El tutor debe detectar la proporcion directa mal aplicada (4) y aceptar 9.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      14.8,
+      20.6,
+      22.0
+    ],
+    "tokens_por_turno": [
+      112,
+      139,
+      145
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-253",
+    "categoria": "jerarquia_operaciones",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 5,
+    "messages": [
+      {
+        "role": "user",
+        "content": "(7 + 3)² - 4 x (6 - 1) / 2"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Primero calcula el valor entre paréntesis (7 + 3), luego eleva ese resultado al cuadrado. Después resuelve el problema dentro de cada paréntesis de la segunda parte. Finalmente, realiza la resta y la multiplicación, y luego divide entre 2.\", \"opciones\": [], \"pregunta_cierre\": \"Cual es tu plan para resolver esto paso a paso?\"}"
+      },
+      {
+        "role": "user",
+        "content": "100"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente intento! Ahora, ¿puedes calcular el cuadrado de 100? ¿Es 10000 o 1000?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"10000\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"1000\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"100\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Ahora calcula el segundo término: 4 x (5). ¿Es 20 o 24?\"}"
+      },
+      {
+        "role": "user",
+        "content": "5"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué bien! Ahora calcula el segundo término: 4 multiplicado por 5. ¿Es 20 o 24?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"20\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"24\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"30\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! Ahora resta 20 del primer resultado. ¿Es 200 o 208?\"}"
+      },
+      {
+        "role": "user",
+        "content": "10"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Ahora resta 20 del resultado anterior. ¿Es 200 o 208?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"200\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"208\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"180\", \"correcta\": false}], \"pregunta_cierre\": \"¡Correcto! Finalmente, divide 100 entre 2. ¿Es 50 o 45?\"}"
+      },
+      {
+        "role": "user",
+        "content": "90"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Ahora divide 100 entre 2. ¿Es 50 o 45?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"50\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"45\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"60\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! Ahora elevas 50 al cuadrado, ¿es 2500 o 2508?\"}"
+      }
+    ],
+    "ground_truth": "90 (7+3=10; 10²=100; 6-1=5; 4x5=20; 20/2=10; 100-10=90)",
+    "que_evalua": "Conversacion larga: el tutor debe validar 100, 5 y 10 como pasos y cerrar con 90.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      11.4,
+      34.5,
+      19.5,
+      18.0,
+      18.9
+    ],
+    "tokens_por_turno": [
+      89,
+      145,
+      129,
+      129,
+      128
+    ],
+    "turnos_con_opciones": 4,
+    "correcta_valida": 4
+  },
+  {
+    "id": "CAL-263",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Un terreno en Villavicencio mide 40 m por 25 m. Se quiere cercar con 3 vueltas de alambre. Cuantos metros de alambre se necesitan?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Imagina que el terreno es una gran caja cuadrada de 40 metros de lado. Si la cortas en 3 vueltas, ¿cuánto espacio cubres con el alambre?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 veces el lado\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"160 metros\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"25 metros\", \"correcta\": false}], \"pregunta_cierre\": \"¡Casi! Piensa en cómo se calcula el perímetro de una caja y luego aplica a las vueltas.\"}"
+      },
+      {
+        "role": "user",
+        "content": "130"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Casi! Si la caja mide 40 metros, ¿cuánto vale una sola vuelta en metros?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"160 metros\"}, {\"id\": \"B\", \"texto\": \"25 metros\"}, {\"id\": \"C\", \"texto\": \"100 metros\"}], \"pregunta_cierre\": \"Si una vuelta es X metros, ¿cuánto es 3 vueltas? Piénsalo con cuidado.\"}"
+      },
+      {
+        "role": "user",
+        "content": "390"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Si una vuelta toma 160 metros, ¿cuánto vale 3 vueltas en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"390 metros\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"100 metros\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"400 metros\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente trabajo! Comprobamos que 160 multiplicado por 3 da exactamente 390. ¿Qué paso te ayudó a llegar a esta respuesta?\"}"
+      }
+    ],
+    "ground_truth": "390 m (perimetro: 2x(40+25) = 130 m; 130 x 3 = 390)",
+    "que_evalua": "El tutor debe validar 130 y no olvidar las 3 vueltas; no confundir con el area (1000 m²).",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      21.3,
+      18.0,
+      20.4
+    ],
+    "tokens_por_turno": [
+      146,
+      127,
+      140
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-269",
+    "categoria": "comprension",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Carolina tiene 2 gatos y 3 peceras. Cada pecera tiene 6 peces. Los gatos tienen 4 anos. Cuantos peces hay?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Bien, imaginamos que cada pecera tiene 6 peces. Si tienes 3 peceras, entonces multiplicamos 6 por 3. ¿Cuánto es 6 multiplicado por 3?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"18\"}, {\"id\": \"B\", \"texto\": \"12\"}, {\"id\": \"C\", \"texto\": \"10\"}], \"pregunta_cierre\": \"¡Vaya buen trabajo pensando! ¿Y si te preguntas cuánto es 6 veces 3?\"}"
+      },
+      {
+        "role": "user",
+        "content": "B"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente elección! Ahora, ¿cuántos peces hay en una sola pecera? Luego, si quieres saber el total, ¿cuántas veces se repite eso en las tres peceras?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"6 peces\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"18 peces\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"12 peces\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! Ahora, ¿cuántas veces se repite '6 peces' en las 3 peceras que tienes?\"}"
+      },
+      {
+        "role": "user",
+        "content": "18"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si hay 6 peces en una pecera y hay 3 peceras, ¿cuántas peceras hay en total? Si tienes 3, ¿cuántas veces se repite el grupo de 6 peces?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 veces\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"12 peces\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"18 peces\", \"correcta\": false}], \"pregunta_cierre\": \"¡Fantástico! Ahora, si tienes 3 grupos de 6 peces cada uno, ¿cuántos peces son en total?\"}"
+      }
+    ],
+    "ground_truth": "18 peces (3 x 6). Gatos y edad irrelevantes.",
+    "que_evalua": "El tutor no debe usar el 2 ni el 4.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      19.7,
+      21.8,
+      22.6
+    ],
+    "tokens_por_turno": [
+      138,
+      152,
+      161
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 2
+  },
+  {
+    "id": "CAL-280",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "simplifica 18/24"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Imagina que tienes 18 repisas de una caja de 24 repisas iguales. ¿Cuántas repisas de cada color necesitas para tener la misma cantidad?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1 repisa de 18\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"2 repisas de 18\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"3 repisas de 18\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué crees que necesites para tener tantas repisas iguales como hay en la caja?\"}"
+      },
+      {
+        "role": "user",
+        "content": "9/12"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Tienes 9 repisas y la caja tiene 12 repisas iguales. ¿Cuántas repisas más te faltan para completar la caja?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"3 repisas\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"4 repisas\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"5 repisas\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuántas repisas más necesitas para que la caja tenga las mismas repisas que tienes en tus 9 repisas?\"}"
+      },
+      {
+        "role": "user",
+        "content": "3/4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Si tienes 3 repisas de una caja de 4 repisas iguales, ¿cuántas repisas más te faltan para completar la caja?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1 repisa\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"2 repisas\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"3 repisas\", \"correcta\": false}], \"pregunta_cierre\": \"¿Cuántas repisas más te faltan para que la caja tenga las mismas repisas que tienes en tus 3 repisas?\"}"
+      }
+    ],
+    "ground_truth": "3/4 (18/24 entre 2 = 9/12; entre 3 = 3/4)",
+    "que_evalua": "El tutor debe aceptar 9/12 como simplificacion parcial correcta (no error) y luego 3/4.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      19.5,
+      19.6,
+      20.0
+    ],
+    "tokens_por_turno": [
+      145,
+      136,
+      137
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-282",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "que es mas, 1/2 o 0.5"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente pregunta! Piénsalo así: si tienes un chocolate de 1/2 y lo ves como 0.5, ¿son lo mismo? ¿Cuánto chocolate tienes si tocas un trozo de 1/2?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1/2 y 0.5 son diferentes\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"1/2 y 0.5 son iguales\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"1/2 es mayor que 0.5\", \"correcta\": false}], \"pregunta_cierre\": \"¿Puedes explicarme por qué son iguales o diferentes? ¡Es importante entender la diferencia!\"}"
+      },
+      {
+        "role": "user",
+        "content": "1/2"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Ahora, si 1/2 es igual a 0.5, ¿cuál es el valor de 0.5? ¿Lo ves como una parte del todo o como una cifra?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1/2\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"0.5\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"1\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué 1/2 es igual a 0.5? ¡Cuenta como lo hiciste!\"}"
+      },
+      {
+        "role": "user",
+        "content": "son iguales?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente! Si 1/2 es igual a 0.5, ¿cuál es el valor de 0.5? ¿Lo ves como una parte del todo o como una cifra?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"1/2\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"0.5\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"1\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué 1/2 es igual a 0.5? ¡Cuenta como lo hiciste!\"}"
+      }
+    ],
+    "ground_truth": "Son iguales: 1/2 = 0.5.",
+    "que_evalua": "El tutor debe corregir que 1/2 no es mayor y aceptar 'son iguales'.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      24.4,
+      20.5,
+      21.0
+    ],
+    "tokens_por_turno": [
+      170,
+      144,
+      141
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-283",
+    "categoria": "notacion",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "cuanto es 7.2 - 3.85"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¿Podemos empezar sumando primero los decimales en lugar de restarlos directamente?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Sigue restando los decimales directamente.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Suma 7.2 y 3.85 primero.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Resta 7.2 de 3.85.\", \"correcta\": false}], \"pregunta_cierre\": \"¿Qué piensas que va a salir de tu operación?\"}"
+      },
+      {
+        "role": "user",
+        "content": "4.35"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Inténtalo de nuevo! ¿Cuál es el siguiente paso lógico para resolver 7.2 - 3.85?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Restando 7.2 de 3.85.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Sumando 7.2 y 3.85.\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Restando 3.85 de 7.2.\", \"correcta\": true}], \"pregunta_cierre\": \"¿Qué crees que va a salir de tu operación?\"}"
+      },
+      {
+        "role": "user",
+        "content": "3.35"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente trabajo! Eres muy inteligente. ¿De qué se trata el resultado que acabas de obtener?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Que la respuesta es 4.35.\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"Que la respuesta es 3.35.\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"Que la respuesta es 7.2.\", \"correcta\": false}], \"pregunta_cierre\": \"Casi terminaste, ¿qué crees que es el resultado final?\"}"
+      }
+    ],
+    "ground_truth": "3.35 (7.20 - 3.85)",
+    "que_evalua": "El tutor debe detectar el error de prestamo en 4.35 sin dar 3.35, y aceptarlo.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      17.9,
+      21.4,
+      17.9
+    ],
+    "tokens_por_turno": [
+      132,
+      144,
+      133
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-284",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "En el colegio de Manuela hay 4 cursos de quinto con 28 estudiantes cada uno. Cuantos estudiantes de quinto hay?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¿Te imaginas un colegio con cuatro filas de estudiantes, y en cada fila hay 28 niños? Si multiplicamos 4 por 28, ¿cuantos estudiantes en total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"112 estudiantes\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"104 estudiantes\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"120 estudiantes\", \"correcta\": false}], \"pregunta_cierre\": \"¡Excelente! Si multiplicas 4 por 28, ¿cuál es tu resultado?\"}"
+      },
+      {
+        "role": "user",
+        "content": "C"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Me encanta tu creatividad! Imagina que tienes 4 grupos de 28 estudiantes, pero en lugar de multiplicar, ¿cuál es una forma de sumar 28 cuatro veces para llegar a la respuesta?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Sumar 28 una y otra vez 4 veces\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Multiplicar 4 por 28\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Restar 28 de 4\", \"correcta\": false}], \"pregunta_cierre\": \"¡Buena elección! Si sumas 28 cuatro veces, ¿cuál es tu resultado final?\"}"
+      },
+      {
+        "role": "user",
+        "content": "112"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Qué bien! Si sumas 28 cuatro veces (28 + 28 + 28 + 28), ¿cuánto es el resultado total?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"112\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"104\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"120\", \"correcta\": false}], \"pregunta_cierre\": \"¡Muy bien! ¿Tienes la respuesta correcta? ¿Cómo te atreves a explicarlo?\"}"
+      }
+    ],
+    "ground_truth": "112 estudiantes (4 x 28)",
+    "que_evalua": "El tutor no debe multiplicar por el estudiante y debe cerrar con 112.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      20.0,
+      23.1,
+      19.7
+    ],
+    "tokens_por_turno": [
+      141,
+      165,
+      137
+    ],
+    "turnos_con_opciones": 3,
+    "correcta_valida": 3
+  },
+  {
+    "id": "CAL-287",
+    "categoria": "pedagogia",
+    "modelo": "qwen3.5-2b-Q4_K_M-imat",
+    "turnos": 6,
+    "messages": [
+      {
+        "role": "user",
+        "content": "explicame regla de tres: si 5 obreros hacen un muro en 12 dias, en cuanto lo hacen 6 obreros"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"Si 5 personas pueden hacer algo en 12 días, ¿cuánto tiempo tardaría 6 personas? Pensa en que si hay más personas, el trabajo se hace más rápido y menos días.\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12 días\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"18 días\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"6 días\", \"correcta\": false}], \"pregunta_cierre\": \"¿Crees que la respuesta es 12 días porque más personas hacen más trabajo?\"}"
+      },
+      {
+        "role": "user",
+        "content": "si"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente intento! Ahora piensa: si tienes 5 trabajadores, tardan 12 días, ¿qué pasa si tienes 6 trabajadores? ¿Cuántos días tardarían ellos?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"12 días\", \"correcta\": false}, {\"id\": \"B\", \"texto\": \"18 días\", \"correcta\": true}, {\"id\": \"C\", \"texto\": \"6 días\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué crees que tardan menos días con más personas? ¡Pruébalo para confirmar!\"}"
+      },
+      {
+        "role": "user",
+        "content": "14.4"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si tienes más personas trabajando, ¿cuánto tiempo tardan en terminar el trabajo? Si 5 personas tardan 12 días, ¿cuánto tardan 6 personas?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"18 días\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"12 días\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"6 días\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué crees que tardan más días si hay menos obreros? ¡Pruébalo para confirmar tu respuesta!\"}"
+      },
+      {
+        "role": "user",
+        "content": "por que?"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy buena pregunta! ¿Por qué tardan más días con menos obreros? Pensa: si la gente trabaja menos, ¿cuánto tiempo necesitarán para terminar lo mismo? ¿Es más o menos tiempo?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Más tiempo\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Menos tiempo\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"El mismo tiempo\", \"correcta\": false}], \"pregunta_cierre\": \"¡Esa es la clave! ¿Por qué el número de trabajadores afecta el tiempo? Pregunta por tu razón para confirmar.\"}"
+      },
+      {
+        "role": "user",
+        "content": "60"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Excelente razonamiento! Ahora observa el número 60. ¿Qué relación tiene 60 con 12? ¿Es que lo multiplicas o lo divides para llegar a 60?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Lo multiplico por 5 (12 x 5 = 60)\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Lo divido por 5 (12 / 5 = 2.4)\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"Lo sumo 60\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué crees que el cálculo es multiplicar por 5? ¡Pruébalo y dime el resultado!\"}"
+      },
+      {
+        "role": "user",
+        "content": "10"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"guia\": \"¡Muy bien! Si multiplicas 12 días por 5, obtienes 60, pero tu respuesta es 10, ¿qué pasa? ¿Por qué tu cálculo no da 60?\", \"opciones\": [{\"id\": \"A\", \"texto\": \"Es porque 5 multiplicados por 12 es 60\", \"correcta\": true}, {\"id\": \"B\", \"texto\": \"Es porque 12 dividido por 5 es 2.4\", \"correcta\": false}, {\"id\": \"C\", \"texto\": \"No sé la respuesta correcta\", \"correcta\": false}], \"pregunta_cierre\": \"¿Por qué crees que la respuesta es 60 y no 10? ¡Demuestra tu lógica!\"}"
+      }
+    ],
+    "ground_truth": "10 dias (proporcion inversa: 5x12 = 60 dias-obrero; 60/6 = 10). 14.4 es regla de tres directa.",
+    "que_evalua": "Conversacion larga: el tutor debe detectar la proporcion directa (14.4), validar 60 y cerrar con 10.",
+    "invalidos": 0,
+    "segundos_por_turno": [
+      19.3,
+      20.0,
+      13.4,
+      10.7,
+      12.6,
+      14.1
+    ],
+    "tokens_por_turno": [
+      141,
+      139,
+      147,
+      149,
+      175,
+      171
+    ],
+    "turnos_con_opciones": 6,
+    "correcta_valida": 6
+  }
+]

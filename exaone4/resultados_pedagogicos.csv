@@ -1,4 +1,10 @@
-variante,n,score,formato_invalido_%,no_revela_respuesta,no_calcula_por_estudiante,valida_correctamente,aritmetica_correcta,cierra_al_acertar,evita_fallo_objetivo
-nube (Qwen3-VL-235B),59,0.927,-,93,98,100,100,64,92
-Q5_K_M-imat [schema],59,0.391,0.0,61,58,24,34,14,24
-Q6_K [schema],60,0.415,0.0,65,58,28,32,15,27
+variante,n,score,formato_invalido_%,correcta_valida_%,seg_por_turno,tokens_por_turno,no_revela_respuesta,no_calcula_por_estudiante,valida_correctamente,aritmetica_correcta,cierra_al_acertar,evita_fallo_objetivo
+"nube (Qwen3-VL-235B) [calibración, sin RAG]",52,0.704,-,-,-,-,73,80,75,92,43,48
+F16 [schema],59,0.409,0.0,-,-,-,63,56,33,33,16,22
+Q4_K_M-imat [schema],14,0.620,0.0,-,-,-,64,79,78,77,0,43
+Q5_K_M-imat [schema],60,0.382,0.0,-,-,-,58,59,28,30,8,25
+Q6_K [schema],60,0.415,0.0,-,-,-,65,58,28,32,15,27
+Q4_K_M-imat [schema-rag_pares],60,0.323,0.0,78,17.4,140,48,33,31,35,10,20
+Q6_K [schema-rag_pares],60,0.337,0.0,86,22.3,163,45,45,23,38,21,17
+Q4_K_M-imat [schema-sin_rag],60,0.336,0.0,64,14.8,136,37,47,21,41,23,23
+Q6_K [schema-sin_rag],60,0.369,0.0,88,19.2,162,43,48,35,42,24,20

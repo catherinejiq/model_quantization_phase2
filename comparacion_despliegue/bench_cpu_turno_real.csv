@@ -1,0 +1,6 @@
+modelo,variante,prompt_tok,pp_tok_s,tg_tok_s,rss_max_mb
+Qwen3.5-2B,Q4_0-imat,1716,106.1,12.6,2584
+Qwen3.5-2B,Q4_K_M-imat,1716,76.7,12.7,2682
+EXAONE-1.2B,Q6_K,2113,73.2,11.1,2292
+EXAONE-1.2B,Q4_K_M-imat,2113,83.7,13.6,1832
+EXAONE-1.2B,Q4_0-imat,2113,101.6,15.4,1797
