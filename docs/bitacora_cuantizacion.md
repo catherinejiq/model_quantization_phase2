@@ -26,7 +26,8 @@ Resultados principales:
 - Qwen3.5-2B resiste la cuantización mucho mejor que EXAONE: a 4 bits, su KLD es de 5 a 10 veces menor.
 - Aun así, sin RAG, la cuantización a 4 bits le cuesta calidad pedagógica a Qwen: −0,085 frente a F16 en Q4_0-imat, con IC 95 % [−0,155; −0,013].
 - Con RAG en modo pares, las variantes cuantizadas alcanzan al modelo completo (0,470 contra 0,467).
-- Con RAG, Qwen Q4_0-imat supera a EXAONE Q6_K por +0,133, IC [+0,064; +0,202].
+- Con RAG, Qwen Q4_0-imat supera a EXAONE Q6_K por +0,133, IC [+0,064; +0,202], e incluso a EXAONE sin cuantizar (F16) por +0,102 [+0,027; +0,177].
+- En EXAONE, cuantizar casi no cambia la calidad pedagógica frente a su F16 (−0,010 a −0,045, sin diferencias significativas), porque su F16 ya obtiene poco (0,379).
 - Respecto del modelo de la nube (Qwen3-VL-235B), la brecha sigue siendo de unos 0,25 (−0,255 con RAG), igual para Qwen F16 que para Q4_0-imat. Esa brecha es de capacidad, no de cuantización.
 - Qwen Q4_0-imat ocupa unos 450 MiB más de memoria que EXAONE a 4 bits (1722 contra 1270 MiB), pero responde el primer turno más rápido (27,3 s contra 30,9–42,8 s en el M3).
 - **Modelo elegido:** Qwen3.5-2B Q4_0-imat con RAG en modo pares.
@@ -155,6 +156,7 @@ Condiciones actuales: prompt de la app, juez gpt-5-mini y 60 conversaciones. En 
 | Qwen3.5-2B | Q5_K_M-imat | 0,417 | 0,475 | 84 % / 90 % |
 | Qwen3.5-2B | Q4_K_M-imat | 0,447 | **0,479** | 87 % / 96 % |
 | Qwen3.5-2B | **Q4_0-imat** | 0,407 | 0,470 | 87 % / 90 % |
+| EXAONE 1.2B | F16 (techo) | 0,379 | 0,368 | 84 % / 81 % |
 | EXAONE 1.2B | Q6_K | 0,369 | 0,337 | 88 % / 86 % |
 | EXAONE 1.2B | Q4_K_M-imat | 0,336 | 0,323 | 64 % / 78 % |
 
@@ -165,6 +167,15 @@ Condiciones actuales: prompt de la app, juez gpt-5-mini y 60 conversaciones. En 
 | Q4_0-imat | **−0,085** [−0,155; −0,013] | +0,003 [−0,070; +0,074] |
 | Q4_K_M-imat | −0,045 [−0,110; +0,021] | +0,012 [−0,070; +0,093] |
 | Q5_K_M-imat | −0,074 [−0,161; +0,010] | +0,009 [−0,070; +0,087] |
+
+**Pérdida por cuantizar EXAONE** (variante − F16):
+
+| Variante | Sin RAG | Con RAG |
+|---|---|---|
+| Q6_K | −0,010 [−0,074; +0,057] | −0,031 [−0,101; +0,040] |
+| Q4_K_M-imat | −0,042 [−0,111; +0,026] | −0,045 [−0,115; +0,023] |
+
+**Comparación entre los modelos completos:** Qwen F16 − EXAONE F16 = +0,113 [+0,037; +0,188] sin RAG y +0,099 [+0,022; +0,177] con RAG.
 
 **Por criterio**, Qwen Q4_0-imat con RAG frente a la nube con RAG:
 
@@ -187,12 +198,13 @@ La brecha está en validar, en la aritmética y en cerrar, no en las reglas socr
 | Qwen Q4_0-imat | +0,063 | [−0,006; +0,132] | 26 / 16 / 18 |
 | Qwen Q4_K_M-imat | +0,032 | [−0,038; +0,101] | 23 / 19 / 18 |
 | Qwen Q5_K_M-imat | +0,058 | [−0,027; +0,142] | 29 / 10 / 21 |
+| EXAONE F16 | −0,011 | [−0,087; +0,061] | 23 / 12 / 25 |
 | EXAONE Q6_K | −0,032 | [−0,112; +0,045] | 23 / 11 / 26 |
 | EXAONE Q4_K_M-imat | −0,014 | [−0,089; +0,061] | 21 / 18 / 21 |
 | Nube | +0,019 | [−0,047; +0,087] | — |
 
 - **Cobertura:** solo hubo referencia en 75 a 84 de los 169 turnos. Los 60 turnos de inicio la tuvieron siempre. En 85 a 94 turnos el estado quedó desconocido, casi siempre porque el estudiante escribió un resultado en vez de elegir una opción.
-- **Comparación entre modelos:** con RAG, Qwen Q4_0-imat − EXAONE Q6_K = **+0,133** [+0,064; +0,202]. Sin RAG, +0,038 [−0,042; +0,117].
+- **Comparación entre modelos:** con RAG, Qwen Q4_0-imat − EXAONE Q6_K = **+0,133** [+0,064; +0,202] y Qwen Q4_0-imat − EXAONE F16 = **+0,102** [+0,027; +0,177]. Sin RAG, +0,038 [−0,042; +0,117] y +0,028 [−0,039; +0,095].
 
 ### 4.4 Serie anterior (prompt anterior, sin RAG, recalificada con gpt-5-mini)
 
@@ -229,13 +241,16 @@ En EXAONE, F16 y las variantes cuantizadas empatan (0,38–0,43).
 
 Para la tesis, esto implica que **la KLD sirve para descartar cuantizaciones malas** (las de EXAONE a 4 bits), **pero no basta para aprobar una**: hace falta una evaluación de la tarea.
 
-**5.2 ¿Por qué en EXAONE la cuantización "no costaba" y en Qwen sí? (hipótesis)** En la serie anterior, EXAONE F16 (0,409) y sus variantes cuantizadas (0,384–0,425) empataban, lo que podía leerse como "la cuantización no limita la calidad". En cambio, Qwen F16 (0,492, prompt actual) supera a sus variantes cuantizadas sin RAG.
+**5.2 ¿Por qué en EXAONE la cuantización no cuesta y en Qwen sí?** En la serie anterior, EXAONE F16 (0,409) y sus variantes cuantizadas (0,384–0,425) empataban, lo que podía leerse como "la cuantización no limita la calidad". Esa serie usaba el prompt anterior, y Qwen F16 solo se había evaluado con el actual, así que la comparación estaba confundida.
 
-Una explicación posible es un efecto suelo: EXAONE F16 ya estaría cerca del piso de la tarea y tendría poco que perder, mientras que Qwen F16 tendría más capacidad aprovechable, que la cuantización erosiona.
+Para separar los efectos, el 2026-12-27 se evaluó también **EXAONE F16 con el prompt actual**. Resultados:
+- **El cambio de prompt casi no afecta a EXAONE F16:** 0,379 sin RAG contra 0,409 con el prompt anterior; diferencia de −0,030 [−0,094; +0,031].
+- **Con el mismo prompt, cuantizar EXAONE cuesta poco:** −0,010 en Q6_K y −0,042 en Q4_K_M-imat, sin diferencias significativas. En Qwen, en cambio, cuantizar cuesta de −0,045 a −0,085 sin RAG.
+- **El techo de EXAONE es bajo:** Qwen F16 supera a EXAONE F16 por +0,113 [+0,037; +0,188].
 
-**Esta comparación está confundida:** EXAONE F16 solo se evaluó con el prompt anterior y Qwen F16 solo con el actual. La diferencia mezcla el modelo, el prompt y el ruido. Para separarlos haría falta evaluar EXAONE F16 con el prompt actual (§9).
+Con esto, la interpretación más consistente es un **efecto suelo**. EXAONE F16 ya obtiene poco en la tarea y tiene poco que perder; Qwen F16 tiene más capacidad aprovechable, y esa es la que la cuantización erosiona. Esto refuerza la conclusión de §5.1: que la cuantización "no cueste" en un modelo débil no dice nada de otro modelo más capaz.
 
-**5.3 El RAG compensa la cuantización, pero no mejora a los modelos completos.** Con RAG, las tres variantes cuantizadas de Qwen suben (+0,03 a +0,06) y quedan a la par del F16. En cambio, el RAG no cambia ni al F16 (−0,025) ni a la nube (+0,019). Una hipótesis coherente es que el par de referencia aporta la estructura de la respuesta (qué validar, cómo dar la siguiente pista), justo lo que la cuantización deteriora; un modelo que ya la tiene no gana nada. Las mejoras se concentran en `valida_correctamente` (+5 a +17 puntos) y `evita_fallo_objetivo` (+7 a +10), lo que apoya esta lectura.
+**5.3 El RAG compensa la cuantización, pero no mejora a los modelos completos.** Con RAG, las tres variantes cuantizadas de Qwen suben (+0,03 a +0,06) y quedan a la par del F16. En cambio, el RAG no cambia a ningún modelo completo: Qwen F16 (−0,025), EXAONE F16 (−0,011) y la nube (+0,019). Una hipótesis coherente es que el par de referencia aporta la estructura de la respuesta (qué validar, cómo dar la siguiente pista), justo lo que la cuantización deteriora; un modelo que ya la tiene no gana nada. Las mejoras se concentran en `valida_correctamente` (+5 a +17 puntos) y `evita_fallo_objetivo` (+7 a +10), lo que apoya esta lectura.
 
 Hay que leerlo con cautela:
 - Ningún efecto individual es significativo con n = 60.
@@ -298,6 +313,8 @@ Esta tabla existe para que la tesis cite solo cifras válidas.
 | Sin RAG, cuantizar Qwen cuesta calidad | −0,085 [−0,155; −0,013] | `qwen3.2/resultados_pedagogicos/schema-sin_rag/` | una corrida, n = 60 |
 | Con RAG, Q4_0-imat iguala al F16 | 0,470 contra 0,467; +0,003 [−0,070; +0,074] | `schema-rag_pares/` | empate, no superioridad |
 | Con RAG, Qwen supera a EXAONE | +0,133 [+0,064; +0,202] | ídem | |
+| En EXAONE, cuantizar casi no cuesta frente a su F16 | −0,010 (Q6_K) y −0,042 (Q4_K_M-imat), sin RAG; ninguna significativa | `exaone4/resultados_pedagogicos/schema-sin_rag/` | efecto suelo: EXAONE F16 obtiene 0,379 |
+| Qwen supera a EXAONE aun sin cuantizar | Qwen F16 − EXAONE F16 = +0,113 [+0,037; +0,188] | ídem y `qwen3.2/…` | |
 | El efecto del RAG en Qwen cuantizado | +0,03 a +0,06 | ídem | ninguno significativo por sí solo |
 | La brecha con la nube | −0,255 [−0,345; −0,166] | `nube/resultados_pedagogicos/` | nube = Qwen3-VL-235B, no el modelo de la app |
 | Memoria de Qwen Q4_0-imat | 1722 MiB (ctx 4096) | `comparacion_despliegue/memoria_ctx4096.txt` | Mac M3 |
@@ -314,7 +331,6 @@ Esta tabla existe para que la tesis cite solo cifras válidas.
 - **Agregar el grado del estudiante a los guiones**, y estimar los estados `correcto` e `incorrecto` para que más turnos reciban referencia.
 - **Medir en teléfonos reales** (Android e iPhone): carga, memoria y velocidad de Qwen3.5-2B Q4_0-imat.
 - **Crear el motor local en la app** y repetir la evaluación con el código Dart, no con el espejo.
-- **Evaluar EXAONE F16 con el prompt actual**, con y sin RAG, para separar el efecto del modelo del cambio de prompt (§5.2).
 - **Medir la KLD con system prompt**, o una métrica de seguimiento de instrucciones, para ver si explica la pérdida pedagógica.
 - **Mitigar la aritmética fuera del modelo** (verificador simbólico) y medir cuánto cierra la brecha.
 
@@ -696,6 +712,8 @@ Son 60 guiones de evaluación, formato `schema`, modo directo, juez `openai/gpt-
 | Qwen3.5-2B | Q4_K_M-imat | pares | **0,479** | 96 % (138/144) | 57 | 72 | 44 | 54 | 11 | 28 |
 | Qwen3.5-2B | Q5_K_M-imat | no | 0,417 | 84 % (134/159) | 57 | 64 | 32 | 48 | 3 | 25 |
 | Qwen3.5-2B | Q5_K_M-imat | pares | **0,475** | 90 % (137/153) | 62 | 68 | 42 | 52 | 8 | 33 |
+| EXAONE 4.0 1.2B | **F16 (techo)** | no | 0,379 | 84 % (87/103) | 47 | 47 | 33 | 40 | 23 | 25 |
+| EXAONE 4.0 1.2B | **F16 (techo)** | pares | 0,368 | 81 % (87/107) | 48 | 38 | 38 | 30 | 23 | 25 |
 | EXAONE 4.0 1.2B | Q6_K | no | 0,369 | 88 % (107/122) | 43 | 48 | 35 | 42 | 24 | 20 |
 | EXAONE 4.0 1.2B | Q6_K | pares | 0,337 | 86 % (102/118) | 45 | 45 | 23 | 38 | 21 | 17 |
 | EXAONE 4.0 1.2B | Q4_K_M-imat | no | 0,336 | 64 % (54/84) | 37 | 47 | 21 | 41 | 23 | 23 |
@@ -711,8 +729,11 @@ Son 60 guiones de evaluación, formato `schema`, modo directo, juez `openai/gpt-
 | Qwen Q4_0-imat | +0,063 | [−0,006; +0,132] | 26 / 16 / 18 |
 | Qwen Q4_K_M-imat | +0,032 | [−0,038; +0,101] | 23 / 19 / 18 |
 | Qwen Q5_K_M-imat | +0,058 | [−0,027; +0,142] | 29 / 10 / 21 |
+| EXAONE F16 | −0,011 | [−0,087; +0,061] | 23 / 12 / 25 |
 | EXAONE Q6_K | −0,032 | [−0,112; +0,045] | 23 / 11 / 26 |
 | EXAONE Q4_K_M-imat | −0,014 | [−0,089; +0,061] | 21 / 18 / 21 |
+
+*EXAONE F16 se agregó el 2026-12-27, después del resto de la tabla (ver "EXAONE F16 con el prompt actual", más abajo).*
 
 ### La nube con las mismas 60 conversaciones (2026-12-27)
 
@@ -774,6 +795,36 @@ Son 60 guiones de evaluación, formato `schema`, modo directo, juez `openai/gpt-
 - **Entre las variantes cuantizadas de Qwen no hay diferencias claras** (0,470, 0,479 y 0,475 con RAG), ni entre ellas y F16 cuando hay RAG.
 - **El campo `correcta` funciona** en Qwen: entre 84 % y 96 % de los turnos con opciones lo traen bien marcado. EXAONE Q4_K_M-imat es el más débil (64–78 %).
 - Los segundos por turno de esta corrida (15 a 26 s) son tiempos en el Mac con 4 conversaciones en paralelo. No se comparan entre condiciones ni se usan para medir velocidad; la velocidad está en la evaluación estadística.
+
+### EXAONE F16 con el prompt actual (2026-12-27)
+
+**Por qué.** EXAONE F16 solo se había evaluado con el prompt anterior. Por eso no se podía saber si EXAONE "no perdía" al cuantizar por el modelo o por el prompt (Parte I, §5.2).
+
+**Cómo:** igual que las demás variantes. Se usó `JUEZ=openai/gpt-5-mini bash evaluar_pedagogico.sh F16` con `RAG=pares`, y luego con `RAG=no`. Cada condición dio 60 de 60 conversaciones, 0 turnos inválidos y 0 errores; el juez fue gpt-5-mini en las 120 calificaciones. Con RAG hubo referencia en 77 de 169 turnos. Los archivos están en `exaone4/resultados_pedagogicos/schema-{rag_pares,sin_rag}/` (`guiones_F16.json`, `juez_F16.jsonl`).
+
+**Cambio en los scripts:** el valor por defecto de `JUEZ` en los dos `evaluar_pedagogico.sh` pasó de `openai/gpt-5` a `openai/gpt-5-mini`, para que una corrida sin la variable no use por error el juez anterior.
+
+**Resultados** (bootstrap pareado, 10 000 remuestreos, semilla 42):
+
+| Comparación | Diferencia | IC 95 % | Mejoran / empatan / empeoran |
+|---|---|---|---|
+| EXAONE F16: prompt actual sin RAG − prompt anterior | −0,030 | [−0,094; +0,031] | 19 / 21 / 20 |
+| Efecto del RAG en EXAONE F16 | −0,011 | [−0,087; +0,061] | 23 / 12 / 25 |
+| EXAONE Q6_K − F16, sin RAG | −0,010 | [−0,074; +0,057] | 19 / 17 / 24 |
+| EXAONE Q6_K − F16, con RAG | −0,031 | [−0,101; +0,040] | 21 / 14 / 25 |
+| EXAONE Q4_K_M-imat − F16, sin RAG | −0,042 | [−0,111; +0,026] | 14 / 21 / 25 |
+| EXAONE Q4_K_M-imat − F16, con RAG | −0,045 | [−0,115; +0,023] | 16 / 23 / 21 |
+| Qwen F16 − EXAONE F16, sin RAG | **+0,113** | [+0,037; +0,188] | 34 / 11 / 15 |
+| Qwen F16 − EXAONE F16, con RAG | **+0,099** | [+0,022; +0,177] | 28 / 13 / 19 |
+| Qwen Q4_0-imat − EXAONE F16, sin RAG | +0,028 | [−0,039; +0,095] | 21 / 21 / 18 |
+| Qwen Q4_0-imat − EXAONE F16, con RAG | **+0,102** | [+0,027; +0,177] | 30 / 17 / 13 |
+
+**Hallazgos:**
+- El prompt actual no cambia de forma clara a EXAONE F16 (0,379 contra 0,409).
+- En EXAONE, cuantizar cuesta poco y nada significativo, incluso con el mismo prompt. Se confirma, ahora sin confusión, lo que mostraba la serie anterior.
+- El RAG tampoco ayuda a EXAONE F16. Junto con Qwen F16 y la nube, ningún modelo completo mejora con el RAG.
+- Qwen supera a EXAONE incluso comparando los dos modelos sin cuantizar. Con RAG, Qwen Q4_0-imat (1,20 GB) supera a EXAONE F16 (2,56 GB).
+- La interpretación de efecto suelo (Parte I, §5.2) queda mejor apoyada.
 
 ---
 
@@ -865,6 +916,7 @@ Los modelos, la imatrix y los `.kld` viven en `work/` y no se versionan (`.gitig
 - [x] Completar la evaluación pedagógica de EXAONE Q4_K_M-imat de la serie anterior (60 de 60, 2026-12-27).
 - [x] Evaluar las variantes cuantizadas en las condiciones de la app, con y sin RAG (2026-12-27).
 - [x] Evaluar Qwen F16 con el prompt actual, con y sin RAG, como techo sin cuantizar (2026-12-27).
+- [x] Evaluar EXAONE F16 con el prompt actual, con y sin RAG (2026-12-27): 0,379 sin RAG y 0,368 con RAG.
 - [ ] Repetir la evaluación con más guiones (o varias semillas) para que el efecto del RAG sea significativo por sí solo.
 - [ ] Agregar el grado del estudiante a los guiones, para evaluar el RAG con la penalización por grado, como en la app.
 - [ ] Estimar los estados `correcto` e `incorrecto`: hoy, cerca de la mitad de los turnos quedan sin referencia.

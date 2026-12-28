@@ -32,7 +32,7 @@
 #    no           sin RAG, pero con el prompt y el esquema actuales (con "correcta"). No
 #                 reproduce las corridas de octubre/noviembre, que usaban el prompt anterior.
 #  Cada combinación se guarda por separado en resultados_pedagogicos/<formato>[-thinking]-<rag_pares|sin_rag>/.
-#  JUEZ (default: openai/gpt-5): modelo de OpenRouter que califica. Usa el mismo en todas
+#  JUEZ (default: openai/gpt-5-mini): modelo de OpenRouter que califica. Usa el mismo en todas
 #  las variantes y condiciones que vayas a comparar.
 #
 #  Es reanudable: los guiones y calificaciones ya hechos se omiten.
@@ -57,7 +57,7 @@ LOGS="$HERE/logs"
 PORT="${PORT:-8091}"
 SLOTS="${SLOTS:-4}"                 # conversaciones en paralelo
 JUEZ_WORKERS="${JUEZ_WORKERS:-6}"
-JUEZ="${JUEZ:-openai/gpt-5}"
+JUEZ="${JUEZ:-openai/gpt-5-mini}"
 if [ "$RAG" = pares ]; then PY="${PY:-$HOME/.venvs/lumi-rag/bin/python}"; else PY="${PY:-python3}"; fi
 TODAS=(F16 Q8_0 Q6_K Q5_K_M-imat Q4_K_M Q4_K_M-imat Q4_0 Q4_0-imat)
 mkdir -p "$RES" "$LOGS"
