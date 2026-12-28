@@ -4,3 +4,6 @@ work/
 *.kld
 *.imatrix
 **/work/
+
+# Archivos de macOS
+.DS_Store
