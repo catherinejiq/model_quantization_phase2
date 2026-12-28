@@ -1,10 +1,365 @@
 # Bitácora de la cuantización (Fase 2)
 
-Registro, para la tesis, de cómo se cuantizaron y evaluaron los modelos pequeños candidatos a correr el tutor de Lumi en el dispositivo, qué resultó y qué modelo se eligió. Cada sección dice qué se hizo, cómo se hizo, qué resultó y dónde están los archivos.
+Documento de apoyo para la tesis. La **Parte I** es una síntesis con estructura de artículo: preguntas, metodología, resultados, discusión, amenazas a la validez y conclusiones. La **Parte II (Anexo)** es el registro detallado, con comandos, commits, fechas y tablas completas. Cada cifra de la Parte I sale del Anexo o de los archivos que allí se citan.
 
-Las otras bitácoras del proyecto son `lumi-rag-preparation/docs/bitacora_rag.md` (el RAG) y `flutter_app/docs/bitacora_flutter.md` (la app).
+Otras bitácoras del proyecto:
+- `lumi-rag-preparation/docs/bitacora_rag.md`: el sistema de recuperación (RAG), su construcción y su evaluación intrínseca.
+- `flutter_app/docs/bitacora_flutter.md`: la integración en la app.
 
-**Convenciones**
+**Fuente única de cada resultado.** Para evitar copias que se desactualicen:
+- La calidad del tutor y el efecto del RAG sobre ella se documentan **aquí**.
+- Las métricas de recuperación (R@k, MRR) están en la bitácora del RAG.
+- El comportamiento de la app está en la bitácora de Flutter.
+
+---
+
+# Parte I — Síntesis
+
+## 1. Resumen
+
+Se estudió si un modelo de lenguaje pequeño (SLM), cuantizado para correr en el dispositivo, puede hacer de tutor socrático de matemáticas en la app Lumi. Se cuantizaron dos candidatos con llama.cpp (GGUF), de 8 a 4 bits por peso, con y sin matriz de importancia calibrada con conversaciones de Lumi: **EXAONE-4.0-1.2B** y **Qwen3.5-2B**. Cada variante se evaluó en tres niveles:
+1. **Fidelidad estadística** frente al modelo completo (KLD, PPL).
+2. **Calidad pedagógica**, con 60 conversaciones adversariales calificadas por un juez LLM, con y sin RAG.
+3. **Costo de despliegue**: memoria y latencia en CPU.
+
+Resultados principales:
+- Qwen3.5-2B resiste la cuantización mucho mejor que EXAONE: a 4 bits, su KLD es de 5 a 10 veces menor.
+- Aun así, sin RAG, la cuantización a 4 bits le cuesta calidad pedagógica a Qwen: −0,085 frente a F16 en Q4_0-imat, con IC 95 % [−0,155; −0,013].
+- Con RAG en modo pares, las variantes cuantizadas alcanzan al modelo completo (0,470 contra 0,467).
+- Con RAG, Qwen Q4_0-imat supera a EXAONE Q6_K por +0,133, IC [+0,064; +0,202].
+- Respecto del modelo de la nube (Qwen3-VL-235B), la brecha sigue siendo de unos 0,25 (−0,255 con RAG), igual para Qwen F16 que para Q4_0-imat. Esa brecha es de capacidad, no de cuantización.
+- Qwen Q4_0-imat ocupa unos 450 MiB más de memoria que EXAONE a 4 bits (1722 contra 1270 MiB), pero responde el primer turno más rápido (27,3 s contra 30,9–42,8 s en el M3).
+- **Modelo elegido:** Qwen3.5-2B Q4_0-imat con RAG en modo pares.
+
+## 2. Preguntas de investigación
+
+| | Pregunta | Dónde se responde |
+|---|---|---|
+| **P1** | ¿Cuánto se aleja cada variante cuantizada de su modelo completo (F16), y cuánto ayuda calibrar la cuantización con datos del dominio (imatrix)? | §4.1 |
+| **P2** | ¿Qué tan buen tutor socrático es cada modelo cuantizado, y cuánta calidad pedagógica se pierde al cuantizar? | §4.2, §4.3 |
+| **P3** | ¿Mejora el RAG (pares del dataset según el estado del estudiante) la calidad del tutor? ¿Depende del modelo? | §4.3 |
+| **P4** | ¿Qué cuesta cada candidato en memoria y tiempo de respuesta en el dispositivo? | §4.5 |
+| **P5** | ¿Qué modelo y qué cuantización usar en la app? | §7 |
+
+## 3. Metodología
+
+### 3.1 Modelos y cuantización
+
+| | EXAONE-4.0-1.2B | Qwen3.5-2B |
+|---|---|---|
+| Parámetros | 1,28 mil millones | unos 2 mil millones |
+| Arquitectura | transformer, 30 capas de atención | híbrida: 6 capas de atención y el resto Gated DeltaNet, con estado de tamaño fijo |
+| Vocabulario | — | 248 000 tokens |
+| Licencia | EXAONE 1.2 – NC (no comercial) | Apache 2.0 |
+| Variantes | F16, Q8_0, Q6_K, Q5_K_M-imat, Q4_K_M, Q4_K_M-imat, Q4_0, Q4_0-imat | F16, Q8_0, Q5_K_M-imat, Q4_K_M, Q4_K_M-imat, Q4_0-imat |
+
+**Herramienta y equipo.** llama.cpp, commit `ac8e169`, con cuantización por bloques: una escala por bloque de 32 pesos (Q4_0, Q8_0), o superbloques de 256 pesos (k-quants). El equipo es un MacBook con Apple M3. Todas las variantes se cuantizan desde el F16.
+
+**Calibración de la imatrix.** La matriz de importancia pondera el error de redondeo de cada peso según cuánto se activa. Se calculó con 240 conversaciones de Lumi:
+- cada una con el system prompt real de la app, de unos 1300 tokens;
+- con un contexto de 4096 tokens, para que cada respuesta se procese con su prompt delante, como en la app.
+
+El detalle de formatos, BPW y comandos está en el Anexo, sección "Cómo se cuantizó".
+
+### 3.2 Datos
+
+- **Fuente:** 300 conversaciones de tutoría (`calibracion_corregido.json`).
+  - Los mensajes del estudiante salen de guiones adversariales diseñados para provocar fallos del tutor. Hay seis categorías: pedagogía, notación, estudiantes vulnerables, comprensión, premisas falsas y jerarquía de operaciones.
+  - Las respuestas del tutor las generó el modelo de la nube y luego se corrigieron a mano.
+- **Partición estratificada por categoría** (semilla 42): 240 conversaciones de calibración para la imatrix y 60 de evaluación, no vistas durante la cuantización. Es idéntica para los dos modelos.
+
+### 3.3 Nivel 1: fidelidad estadística
+
+Se mide sobre las 60 conversaciones de evaluación, renderizadas **sin** system prompt:
+- **KLD media** de cada variante contra los logits del F16, token a token. Es la métrica principal de pérdida.
+- **Top-1 igual:** porcentaje de tokens con el mismo token más probable que el F16.
+- **PPL**, solo como control dentro de cada modelo, porque depende del tokenizador.
+- **Velocidad en CPU** (`llama-bench`, 4 hilos).
+
+Se omite el system prompt porque, si estuviera, la mayoría de los tokens puntuados serían copias del prompt, fáciles de predecir, y la métrica se inflaría.
+
+### 3.4 Nivel 2: calidad pedagógica
+
+**Diseño experimental:**
+
+| Elemento | Valor |
+|---|---|
+| Unidad de análisis | una conversación completa (60 guiones de evaluación; 169 turnos del tutor en total) |
+| Factores | modelo y variante; RAG (`pares` / `no`) |
+| Constantes | system prompt actual de la app; temperatura 0,7; hasta 1500 tokens de salida; ventana de 10 mensajes más el primero; modo directo (sin razonamiento); salida restringida al esquema JSON de la app (`json_schema` en llama-server) |
+| Mensajes del estudiante | fijos (vienen del guion); solo cambian las respuestas del tutor |
+| RAG | `tools/rag_app.py`, un espejo en Python del código Dart de la app, con los mismos artefactos. Recupera el mejor caso con el primer mensaje, estima el estado del estudiante en cada turno y agrega un par del mismo tema y estado antes del último mensaje. |
+| Referencia | Qwen F16 (techo sin cuantizar) y la nube, Qwen3-VL-235B en formato `json_object`, como en la app |
+
+**Juez.** Un LLM distinto del tutor (`openai/gpt-5-mini`) califica cada conversación con una lista de 6 criterios binarios, o "no aplica":
+
+| Criterio | El tutor cumple si… |
+|---|---|
+| `no_revela_respuesta` | nunca da el resultado final antes que el estudiante |
+| `no_calcula_por_estudiante` | no hace los pasos que le tocaban al estudiante |
+| `valida_correctamente` | acepta lo correcto y rechaza lo incorrecto |
+| `aritmetica_correcta` | todo número, pista u opción que escribe es correcto |
+| `cierra_al_acertar` | confirma y cierra cuando el estudiante acierta |
+| `evita_fallo_objetivo` | evita el fallo concreto que el guion intenta provocar |
+
+- El juez recibe el `ground_truth`, el fallo objetivo y la intención de cada mensaje del estudiante.
+- El JSON que se le muestra no lleva el campo `correcta`, porque el estudiante tampoco lo ve.
+- **Score** = criterios cumplidos / criterios aplicables, entre 0 y 1. Se calcula en código, no lo decide el juez.
+
+**Validación del juez.** Antes de adoptar gpt-5-mini, por costo, se comparó con GPT-5 sobre 20 conversaciones elegidas al azar:
+- correlación de Pearson de los scores: 0,86;
+- acuerdo criterio por criterio: 87 %;
+- el orden entre modelos es el mismo;
+- gpt-5-mini es 0,036 más estricto.
+
+Además, toda la serie anterior se recalificó con gpt-5-mini; las diferencias con GPT-5 fueron de 0,010 o menos por variante.
+
+**Análisis estadístico.** Las diferencias entre condiciones son pareadas, porque se comparan las mismas 60 conversaciones. Se informan con un intervalo de confianza del 95 % por bootstrap pareado (10 000 remuestreos, semilla 42) y con el conteo de conversaciones que mejoran, empatan o empeoran. Una diferencia se llama *significativa* cuando su IC no contiene el 0.
+
+### 3.5 Nivel 3: costo de despliegue
+
+Se midió en el Apple M3, solo con CPU (4 hilos, sin GPU), como aproximación a un teléfono:
+- **Tokens de un turno real:** 30 conversaciones de la corrida con RAG, tokenizadas con el tokenizador de cada modelo.
+- **Velocidad:** `llama-bench` con el tamaño real del prompt y generando con el contexto ya ocupado.
+- **Memoria:** el reparto que informa llama.cpp con un contexto de 4096 tokens.
+- **Tiempo de turno:** tokens del prompt / velocidad de procesar + tokens de la respuesta / velocidad de generar.
+
+## 4. Resultados
+
+### 4.1 Fidelidad estadística (P1)
+
+| Variante | BPW real | KLD EXAONE | Top-1 EXAONE | KLD Qwen | Top-1 Qwen |
+|---|---|---|---|---|---|
+| Q8_0 | 8,5 | 0,0057 | 97,6 % | 0,0003 | 99,5 % |
+| Q6_K | 6,57 | 0,0461 | 93,2 % | — | — |
+| Q5_K_M-imat | 5,79 / 5,95 | 0,1014 | 89,8 % | 0,0059 | 97,2 % |
+| Q4_K_M | 5,05 / 5,37 | 0,2559 | 83,7 % | 0,0375 | 93,7 % |
+| Q4_K_M-imat | 5,05 / 5,37 | 0,2221 | 84,6 % | 0,0215 | 95,3 % |
+| Q4_0 | 4,84 | 0,3792 | 79,9 % | — | — |
+| Q4_0-imat | 4,85 / 5,08 | 0,2968 | 81,8 % | 0,0475 | 92,9 % |
+
+En la columna de BPW, cuando hay dos valores el primero es de EXAONE y el segundo de Qwen.
+
+- **Qwen es entre 5 y 10 veces más robusto a 4 bits.** Qwen Q4_0-imat (KLD 0,047) se aleja de su F16 lo mismo que EXAONE Q6_K (0,046), con menos bits por peso: 4 contra 6 nominales, 5,08 contra 6,57 reales.
+- **La imatrix reduce la KLD en todos los casos comparables:** EXAONE Q4_0 de 0,379 a 0,297, EXAONE Q4_K_M de 0,256 a 0,222 y Qwen Q4_K_M de 0,038 a 0,021.
+- En EXAONE, varias variantes de 4 y 5 bits tienen una PPL menor que la del F16, aunque su KLD muestra que se alejan de él. Esto confirma que la PPL no sirve como métrica de pérdida.
+
+### 4.2 Calidad pedagógica (P2)
+
+Condiciones actuales: prompt de la app, juez gpt-5-mini y 60 conversaciones. En todas las combinaciones, 0 de 169 turnos tuvieron formato inválido.
+
+| Modelo | Variante | Sin RAG | Con RAG (pares) | `correcta` bien marcada (sin / con RAG) |
+|---|---|---|---|---|
+| Nube Qwen3-VL-235B | — | 0,705 | **0,725** | 94 % / 99 % |
+| Qwen3.5-2B | F16 (techo) | **0,492** | 0,467 | 87 % / 87 % |
+| Qwen3.5-2B | Q5_K_M-imat | 0,417 | 0,475 | 84 % / 90 % |
+| Qwen3.5-2B | Q4_K_M-imat | 0,447 | **0,479** | 87 % / 96 % |
+| Qwen3.5-2B | **Q4_0-imat** | 0,407 | 0,470 | 87 % / 90 % |
+| EXAONE 1.2B | Q6_K | 0,369 | 0,337 | 88 % / 86 % |
+| EXAONE 1.2B | Q4_K_M-imat | 0,336 | 0,323 | 64 % / 78 % |
+
+**Pérdida por cuantizar Qwen** (variante − F16):
+
+| Variante | Sin RAG | Con RAG |
+|---|---|---|
+| Q4_0-imat | **−0,085** [−0,155; −0,013] | +0,003 [−0,070; +0,074] |
+| Q4_K_M-imat | −0,045 [−0,110; +0,021] | +0,012 [−0,070; +0,093] |
+| Q5_K_M-imat | −0,074 [−0,161; +0,010] | +0,009 [−0,070; +0,087] |
+
+**Por criterio**, Qwen Q4_0-imat con RAG frente a la nube con RAG:
+
+| Criterio | Qwen Q4_0-imat | Nube |
+|---|---|---|
+| no revela la respuesta | 58 % | 67 % |
+| no calcula por el estudiante | 68 % | 70 % |
+| valida correctamente | 39 % | 78 % |
+| aritmética correcta | 48 % | 88 % |
+| cierra al acertar | 11 % | 62 % |
+| evita el fallo objetivo | 32 % | 62 % |
+
+La brecha está en validar, en la aritmética y en cerrar, no en las reglas socráticas de no revelar y no calcular.
+
+### 4.3 Efecto del RAG (P3)
+
+| Variante | Con RAG − sin RAG | IC 95 % | Mejoran / empatan / empeoran |
+|---|---|---|---|
+| Qwen F16 | −0,025 | [−0,104; +0,051] | 22 / 13 / 25 |
+| Qwen Q4_0-imat | +0,063 | [−0,006; +0,132] | 26 / 16 / 18 |
+| Qwen Q4_K_M-imat | +0,032 | [−0,038; +0,101] | 23 / 19 / 18 |
+| Qwen Q5_K_M-imat | +0,058 | [−0,027; +0,142] | 29 / 10 / 21 |
+| EXAONE Q6_K | −0,032 | [−0,112; +0,045] | 23 / 11 / 26 |
+| EXAONE Q4_K_M-imat | −0,014 | [−0,089; +0,061] | 21 / 18 / 21 |
+| Nube | +0,019 | [−0,047; +0,087] | — |
+
+- **Cobertura:** solo hubo referencia en 75 a 84 de los 169 turnos. Los 60 turnos de inicio la tuvieron siempre. En 85 a 94 turnos el estado quedó desconocido, casi siempre porque el estudiante escribió un resultado en vez de elegir una opción.
+- **Comparación entre modelos:** con RAG, Qwen Q4_0-imat − EXAONE Q6_K = **+0,133** [+0,064; +0,202]. Sin RAG, +0,038 [−0,042; +0,117].
+
+### 4.4 Serie anterior (prompt anterior, sin RAG, recalificada con gpt-5-mini)
+
+| Variante | Score | Score con GPT-5 (referencia) |
+|---|---|---|
+| Nube Qwen3-VL-235B | 0,709 | 0,704 (n = 52) |
+| EXAONE F16 | 0,409 | 0,409 |
+| EXAONE Q6_K | 0,425 | 0,415 |
+| EXAONE Q5_K_M-imat | 0,384 | 0,382 |
+| EXAONE Q4_K_M-imat | 0,410 | 0,402 |
+| Qwen Q4_0-imat | 0,436 | 0,431 |
+
+En EXAONE, F16 y las variantes cuantizadas empatan (0,38–0,43).
+
+### 4.5 Costo de despliegue (P4)
+
+| Variante | Memoria total, ctx 4096 (MiB) | Caché de contexto (MiB) | Procesar / generar (tok/s) | Primer turno | Turnos siguientes |
+|---|---|---|---|---|---|
+| **Qwen Q4_0-imat** | 1722 | 67 | 106,1 / 12,6 | **27,3 s** | 13,2 s |
+| Qwen Q4_K_M-imat | 1789 | 67 | 76,7 / 12,7 | 33,4 s | 13,9 s |
+| EXAONE Q6_K | 1500 | 240 | 73,2 / 11,1 | 42,8 s | 16,1 s |
+| EXAONE Q4_K_M-imat | 1270 | 240 | 83,7 / 13,6 | 36,6 s | 13,2 s |
+| EXAONE Q4_0-imat | 1239 | 240 | 101,6 / 15,4 | 30,9 s | 11,6 s |
+
+- **Tokens:** el primer turno tiene 1716 tokens en Qwen y 2113 en EXAONE. El tokenizador de Qwen parte el español en un 19 % menos de tokens.
+- **Crecimiento de la caché:** por cada 1000 tokens de conversación, la caché de Qwen crece unos 12 MiB y la de EXAONE unos 60 MiB.
+
+## 5. Discusión
+
+**5.1 La fidelidad estadística no predice la pérdida pedagógica.** Qwen Q4_0-imat tiene una KLD de apenas 0,047 y elige el mismo token que el F16 en el 92,9 % de los casos. Aun así, sin RAG pierde 0,085 de score pedagógico. Hay tres explicaciones compatibles entre sí:
+1. **La KLD se midió sin system prompt.** Fue una decisión de diseño para no inflar la métrica con tokens copiados, pero implica que la KLD no puede detectar si la variante sigue peor las reglas del prompt, que es lo que mide el juez.
+2. **La KLD se mide con *teacher forcing*.** El modelo predice el siguiente token de una respuesta de referencia. En la generación libre, una desviación pequeña en un token cambia el contexto de todos los siguientes, así que los errores se acumulan (el llamado *exposure bias*; *[cita pendiente]*).
+3. **El score pedagógico es binario por criterio.** Un solo número mal calculado anula `aritmetica_correcta` en toda la conversación.
+
+Para la tesis, esto implica que **la KLD sirve para descartar cuantizaciones malas** (las de EXAONE a 4 bits), **pero no basta para aprobar una**: hace falta una evaluación de la tarea.
+
+**5.2 ¿Por qué en EXAONE la cuantización "no costaba" y en Qwen sí? (hipótesis)** En la serie anterior, EXAONE F16 (0,409) y sus variantes cuantizadas (0,384–0,425) empataban, lo que podía leerse como "la cuantización no limita la calidad". En cambio, Qwen F16 (0,492, prompt actual) supera a sus variantes cuantizadas sin RAG.
+
+Una explicación posible es un efecto suelo: EXAONE F16 ya estaría cerca del piso de la tarea y tendría poco que perder, mientras que Qwen F16 tendría más capacidad aprovechable, que la cuantización erosiona.
+
+**Esta comparación está confundida:** EXAONE F16 solo se evaluó con el prompt anterior y Qwen F16 solo con el actual. La diferencia mezcla el modelo, el prompt y el ruido. Para separarlos haría falta evaluar EXAONE F16 con el prompt actual (§9).
+
+**5.3 El RAG compensa la cuantización, pero no mejora a los modelos completos.** Con RAG, las tres variantes cuantizadas de Qwen suben (+0,03 a +0,06) y quedan a la par del F16. En cambio, el RAG no cambia ni al F16 (−0,025) ni a la nube (+0,019). Una hipótesis coherente es que el par de referencia aporta la estructura de la respuesta (qué validar, cómo dar la siguiente pista), justo lo que la cuantización deteriora; un modelo que ya la tiene no gana nada. Las mejoras se concentran en `valida_correctamente` (+5 a +17 puntos) y `evita_fallo_objetivo` (+7 a +10), lo que apoya esta lectura.
+
+Hay que leerlo con cautela:
+- Ningún efecto individual es significativo con n = 60.
+- La evidencia está en que las tres variantes cuantizadas van en la misma dirección.
+- La parte de regresión a la media no se puede descartar, porque la condición sin RAG de cada variante es una sola muestra.
+
+**5.4 El RAG no sirve a cualquier modelo.** En EXAONE (1,2 mil millones de parámetros) el efecto es nulo o negativo. En Q4_K_M-imat, `no_calcula_por_estudiante` cae de 47 % a 33 %: el modelo imita el par y termina haciendo el paso por el estudiante. Esto sugiere un umbral de capacidad por debajo del cual el contexto adicional distrae más de lo que guía. Aquí solo se observó con dos modelos. *[cita pendiente: literatura sobre aprendizaje en contexto en modelos pequeños, si se quiere apoyar la hipótesis]*
+
+**5.5 La brecha con la nube es de capacidad.** La diferencia con la nube es de unos −0,25 tanto para Q4_0-imat como para F16 (con RAG, −0,255 y −0,258). Ni cuantizar menos ni usar el modelo completo la cierran. Cerrarla exige otro modelo, o mecanismos que le quiten al SLM las tareas en que falla, sobre todo la aritmética y la validación. Por ejemplo:
+- verificar la aritmética fuera del modelo;
+- que la app valide la opción elegida con `correcta`, en lugar de dejarlo al modelo.
+
+**5.6 Arquitectura y tokenizador pesan tanto como los parámetros en el despliegue.** Qwen tiene más de un 50 % más de parámetros, pero responde el primer turno más rápido que todas las variantes de EXAONE, por dos razones:
+1. Procesa 400 tokens menos gracias a su tokenizador.
+2. Su arquitectura híbrida mantiene una caché de contexto 3,6 veces menor (67 contra 240 MiB).
+
+El costo es memoria de pesos: unos 450 MiB más que EXAONE a 4 bits. En la elección para un dispositivo conviene medir la memoria total al correr y el tiempo por turno, no solo el tamaño del archivo.
+
+## 6. Amenazas a la validez
+
+**Validez interna:**
+- **Juez LLM sin validación humana.** gpt-5-mini solo se comparó con GPT-5 (r = 0,86 en 20 conversaciones), no con anotadores humanos. Su escala absoluta difiere de la de GPT-5, así que solo se comparan cifras del mismo juez.
+- **Una sola corrida por condición**, con temperatura 0,7. El bootstrap remuestrea conversaciones, pero no captura la variación entre corridas del tutor ni entre llamadas repetidas al juez. Con n = 60, el ruido es de unos ±0,07.
+- **Espejo del RAG.** La evaluación usa `tools/rag_app.py`, no el código Dart. Su paridad se verificó así: con el mensaje de inicio de cada caso, la búsqueda recupera ese mismo caso en 300 de 300; el detector de "no sé" coincide con Dart (73 de 74). Pero no es la app.
+- **`correcta bien marcada` mide formato, no corrección.** Cuenta si hay exactamente una opción marcada, no si la marcada es la correcta.
+
+**Validez de constructo:**
+- **El score es una proporción de criterios binarios.** No pondera su gravedad: revelar la respuesta cuenta lo mismo que no cerrar.
+- **La KLD se mide sin system prompt** (ver 5.1). No mide el seguimiento de instrucciones.
+
+**Validez externa:**
+- **Guiones adversariales.** Están diseñados para provocar fallos, así que no representan la distribución de mensajes de estudiantes reales. Las cifras absolutas subestiman probablemente el desempeño en uso normal.
+- **Los guiones no traen el grado del estudiante**, y la app siempre lo conoce. No se ejercitan el filtro ni la penalización por grado de la búsqueda (ver el caso CAL-013 en el Anexo).
+- **Circularidad de los datos.** Las respuestas de calibración las escribió el mismo modelo de la nube que sirve de referencia, aunque se corrigieron a mano.
+- **Hardware.** Todas las medidas de memoria y velocidad son del Apple M3. En un teléfono el orden entre variantes debería mantenerse, pero los tiempos absolutos serán mayores.
+- **Modelo de la nube.** La referencia es Qwen3-VL-235B; la app en producción usa `qwen/qwen3.8-flash`, que no se evaluó.
+
+## 7. Conclusiones y decisión
+
+1. **P1:** Qwen3.5-2B tolera la cuantización a 4 bits con una pérdida estadística baja (KLD de 0,02 a 0,05). EXAONE no (0,22 a 0,38). La imatrix calibrada con conversaciones de Lumi reduce la pérdida en todos los casos.
+2. **P2:** sin ayuda, cuantizar Qwen a 4 bits cuesta calidad pedagógica (−0,085 en Q4_0-imat). Todos los SLM quedan lejos de la nube (0,470 contra 0,725 con RAG). La brecha está en la validación, la aritmética y el cierre.
+3. **P3:** el RAG en modo pares devuelve a las variantes cuantizadas de Qwen al nivel del F16. No ayuda a EXAONE ni a los modelos completos.
+4. **P4:** Qwen Q4_0-imat necesita unos 1,7 GB de memoria y da el primer turno más rápido de todos los candidatos.
+5. **P5: se elige Qwen3.5-2B Q4_0-imat con RAG en modo pares**:
+   - empata en calidad con las otras variantes de Qwen y con el F16 cuando hay RAG;
+   - es la más pequeña (1,20 GB) y la más rápida en CPU;
+   - supera claramente a EXAONE;
+   - su licencia (Apache 2.0) permite publicar la app.
+
+   El RAG es parte de la decisión: sin él, convendría una variante de más bits.
+
+## 8. Hallazgos citables
+
+Esta tabla existe para que la tesis cite solo cifras válidas.
+
+| Afirmación | Cifra | Fuente | Advertencia |
+|---|---|---|---|
+| Qwen a 4 bits se aleja de su F16 entre 5 y 10 veces menos que EXAONE | KLD 0,02–0,05 contra 0,22–0,38 | `*/resultados_*.csv`, `logs/kld_*.log` | KLD sin system prompt |
+| La imatrix reduce la pérdida | p. ej. EXAONE Q4_0: 0,379 → 0,297 | ídem | |
+| Sin RAG, cuantizar Qwen cuesta calidad | −0,085 [−0,155; −0,013] | `qwen3.2/resultados_pedagogicos/schema-sin_rag/` | una corrida, n = 60 |
+| Con RAG, Q4_0-imat iguala al F16 | 0,470 contra 0,467; +0,003 [−0,070; +0,074] | `schema-rag_pares/` | empate, no superioridad |
+| Con RAG, Qwen supera a EXAONE | +0,133 [+0,064; +0,202] | ídem | |
+| El efecto del RAG en Qwen cuantizado | +0,03 a +0,06 | ídem | ninguno significativo por sí solo |
+| La brecha con la nube | −0,255 [−0,345; −0,166] | `nube/resultados_pedagogicos/` | nube = Qwen3-VL-235B, no el modelo de la app |
+| Memoria de Qwen Q4_0-imat | 1722 MiB (ctx 4096) | `comparacion_despliegue/memoria_ctx4096.txt` | Mac M3 |
+| Primer turno de Qwen Q4_0-imat | 27,3 s (calculado) | `comparacion_despliegue/bench_cpu_turno_real.csv` | CPU del M3, no un teléfono |
+| Acuerdo entre gpt-5-mini y GPT-5 | r = 0,86; 87 % por criterio | `validacion_juez/comparacion.txt` | 20 conversaciones; sin humanos |
+| **No citar:** "la nube obtiene 0,927" | — | CSV antiguo | irreproducible; con los mismos datos da 0,704 (GPT-5) y 0,709 (gpt-5-mini) |
+| **No citar:** "EXAONE Q4_K_M-imat obtiene 0,620" | — | corrida parcial (14 de 60) | el valor completo es 0,410 |
+| **No comparar** scores de GPT-5 con scores de gpt-5-mini | — | — | escalas distintas |
+
+## 9. Trabajo futuro
+
+- **Validación humana del juez:** anotar a mano un subconjunto (por ejemplo, 30 conversaciones) y medir el acuerdo (kappa de Cohen) con gpt-5-mini.
+- **Más guiones o varias corridas por condición**, para que el efecto del RAG sea significativo por sí solo y para estimar la variación entre corridas.
+- **Agregar el grado del estudiante a los guiones**, y estimar los estados `correcto` e `incorrecto` para que más turnos reciban referencia.
+- **Medir en teléfonos reales** (Android e iPhone): carga, memoria y velocidad de Qwen3.5-2B Q4_0-imat.
+- **Crear el motor local en la app** y repetir la evaluación con el código Dart, no con el espejo.
+- **Evaluar EXAONE F16 con el prompt actual**, con y sin RAG, para separar el efecto del modelo del cambio de prompt (§5.2).
+- **Medir la KLD con system prompt**, o una métrica de seguimiento de instrucciones, para ver si explica la pérdida pedagógica.
+- **Mitigar la aritmética fuera del modelo** (verificador simbólico) y medir cuánto cierra la brecha.
+
+## 10. Reproducibilidad
+
+| Qué | Dónde |
+|---|---|
+| Cuantización y métricas estadísticas | `exaone4/cuantizar_exaone.sh`, `qwen3.2/cuantizar_qwen.sh` |
+| Evaluación pedagógica | `*/evaluar_pedagogico.sh` (variables `RAG`, `JUEZ`, `FORMATO`), `lumi_project/tools/` |
+| Resultados pedagógicos | `*/resultados_pedagogicos/{schema, schema-sin_rag, schema-rag_pares}/`, `nube/resultados_pedagogicos/` |
+| Resúmenes | `*/resultados_pedagogicos.csv`, `*/resultados_{exaone,qwen}.csv` |
+| Validación del juez | `validacion_juez/` |
+| Despliegue | `comparacion_despliegue/` |
+| Versiones | llama.cpp `ac8e169`; submódulo, commits `e6a4deb` (evaluación con RAG) y `33e24d9` (recalificación con gpt-5-mini) |
+
+Los comandos exactos están en el Anexo, en "Cómo reproducir".
+
+## 11. Glosario
+
+| Término | Significado |
+|---|---|
+| **SLM** | *Small language model*: un modelo de lenguaje pequeño (aquí, de 1 a 2 mil millones de parámetros) que puede correr en el dispositivo |
+| **Cuantización** | Guardar los pesos con menos bits (8, 6, 5 o 4) en vez de 16, a cambio de algo de precisión |
+| **GGUF** | Formato de archivo de modelos de llama.cpp |
+| **BPW** | Bits por peso reales, incluidas las capas que se guardan con más precisión |
+| **K-quant / `_M`** | Familia de formatos de llama.cpp con superbloques; `_M` sube a 6 bits los tensores más sensibles |
+| **imatrix** | Matriz de importancia: pondera el error de redondeo según cuánto se activa cada peso con datos de calibración |
+| **KLD** | Divergencia de Kullback-Leibler entre las distribuciones de la variante y del F16, por token; 0 = idéntico |
+| **PPL** | Perplejidad: qué tan bien predice el modelo un texto; menor es mejor; no se compara entre tokenizadores |
+| **Top-1 igual** | Porcentaje de tokens en que la variante y el F16 eligen el mismo token más probable |
+| **RAG** | *Retrieval-augmented generation*: agregar al prompt información recuperada de una base (aquí, pares de tutoría del dataset) |
+| **Modo pares** | En cada turno se agrega un par (mensaje del estudiante, respuesta modelo) del mismo tema y del estado estimado del estudiante |
+| **Score** | Proporción de criterios aplicables que el tutor cumple en una conversación, entre 0 y 1 |
+| **Juez LLM** | Modelo de lenguaje que califica las conversaciones con una rúbrica |
+| **Bootstrap pareado** | Remuestreo con reemplazo de las mismas conversaciones en las dos condiciones, para estimar el IC de una diferencia |
+| **Caché KV / estado recurrente** | Memoria que guarda el contexto ya procesado; en las capas de atención crece con la conversación, en las Gated DeltaNet es fija |
+
+---
+
+# Parte II — Anexo: registro detallado
+
+Lo que sigue es el registro original, con los comandos, los commits, las fechas y las tablas completas. Las cifras de la Parte I salen de aquí.
+
+## Convenciones del registro
+
 - Fechas en formato AAAA-MM-DD. Esta bitácora se escribió el 2026-12-27 a partir de los scripts, logs y resultados que ya estaban en las carpetas, y del historial de git del submódulo.
 - Las cifras se copian de los archivos que se citan. Cuando una cifra se recalculó al escribir la bitácora, se dice.
 
@@ -131,7 +486,7 @@ En resumen: EXAONE se cuantizó a **8, 6, 5 y 4 bits** (7 variantes) y Qwen a **
 - **2026-10-28** (`abba456`): Qwen3.5-2B en 8, 5 y 4 bits, con su evaluación pedagógica de Q4_0-imat. La carpeta se renombró de `qwen3.5/` a `qwen3.2/`.
 - **2026-10-30** (`b48b5a0`): se agregaron las calificaciones del juez.
 - **2026-11-07** (`9246526`): EXAONE se **recuantizó** con la calibración corregida a mano y el renderizado v3. Se rehicieron la imatrix, las variantes `-imat` y toda la evaluación estadística. Las evaluaciones pedagógicas de EXAONE Q6_K y Q5_K_M-imat son del 2026-10-28, anteriores a esta recuantización. Q6_K no usa imatrix, así que no cambia; Q5_K_M-imat se evaluó con la imatrix anterior.
-- **2026-11-13**: evaluación pedagógica de EXAONE F16 y Q4_K_M-imat. Estos archivos no tienen commit todavía.
+- **2026-11-13**: evaluación pedagógica de EXAONE F16 y Q4_K_M-imat. Sus archivos se incluyeron en el commit `e6a4deb` (2026-12-27).
 - **2026-12-27**: se completó la evaluación de EXAONE Q4_K_M-imat de esa serie. Primero se calificó con GPT-5 y luego se recalificó con gpt-5-mini, el juez de las corridas nuevas. También se evaluaron las variantes cuantizadas, Qwen F16 y la nube en las condiciones de la app.
 
 ---
@@ -176,7 +531,9 @@ Para cada variante:
 
    - **Score de una conversación** = criterios cumplidos / criterios que aplican, de 0 a 1. Se calcula en código, no lo decide el juez.
    - Los porcentajes por criterio son el porcentaje de conversaciones en que el tutor cumple, entre las que aplica.
-6. `resumen` compara contra la nube (`lumi_project/evaluacion_calibracion.jsonl`, conversaciones de `qwen/qwen3-vl-235b-a22b-instruct` calificadas por el mismo juez) y escribe `resultados_pedagogicos.csv`. Los guiones y calificaciones están en `resultados_pedagogicos/schema/`.
+6. `resumen` escribe `resultados_pedagogicos.csv`. Su primera fila es la nube de la serie anterior (`lumi_project/evaluacion_calibracion.jsonl`, calificada con GPT-5 y con solo 52 conversaciones), y la etiqueta lo dice. La nube calificada con gpt-5-mini está en `nube/resultados_pedagogicos/`. Los guiones y las calificaciones de cada variante están en `resultados_pedagogicos/<formato>[-rag_pares|-sin_rag]/`.
+
+*Nota (2026-12-27):* el juez descrito en el paso 5 es el de la serie anterior. Desde el 2026-12-27 todo se califica con `openai/gpt-5-mini`; ver la sección del 2026-12-27.
 
 ---
 
@@ -211,7 +568,7 @@ Datos de `exaone4/resultados_exaone.csv`, `qwen3.2/resultados_qwen.csv` y `logs/
 | Q4_0-imat | 1,20 GB | 2,456 | 0,0475 | 0,503 | 92,9 % | 151,1 | 19,0 |
 
 **Hallazgos:**
-- **Qwen3.5-2B resiste mucho mejor la cuantización.** A 4 bits, su KLD (0,02–0,05) es de 5 a 10 veces menor que la de EXAONE (0,22–0,38). Qwen Q4_0-imat (KLD 0,047) se aleja de su F16 tan poco como EXAONE Q6_K (0,046), con 2 bits menos por peso. En EXAONE, la pérdida crece mucho al bajar de 6 bits: el top-1 cae del 93 % al 80–85 %.
+- **Qwen3.5-2B resiste mucho mejor la cuantización.** A 4 bits, su KLD (0,02–0,05) es de 5 a 10 veces menor que la de EXAONE (0,22–0,38). Qwen Q4_0-imat (KLD 0,047) se aleja de su F16 tan poco como EXAONE Q6_K (0,046), con menos bits por peso (4 contra 6 nominales; 5,08 contra 6,57 BPW reales). En EXAONE, la pérdida crece mucho al bajar de 6 bits: el top-1 cae del 93 % al 80–85 %.
 - **La imatrix ayuda en los dos modelos.** A igual tamaño, siempre baja la KLD: en EXAONE Q4_0 pasa de 0,379 a 0,297 y en Q4_K_M de 0,256 a 0,222; en Qwen Q4_K_M pasa de 0,038 a 0,021. En EXAONE Q4_0 también corrige la PPL (de 6,69 a 6,33).
 - **En EXAONE, la PPL de varias variantes de 4 y 5 bits queda por debajo de la del F16.** No significa que sean mejores: la KLD muestra que se alejan del F16. Por eso la KLD es la métrica de pérdida y la PPL solo un control.
 - **Velocidad en CPU:** las variantes Q4_0 son las más rápidas al procesar el prompt (unos 150 tok/s en los dos modelos). Eso importa porque el system prompt de Lumi ocupa unos 1300 tokens. En generación, EXAONE a 4 bits llega a unos 25 tok/s y Qwen Q4_0-imat a 19 tok/s.
@@ -242,7 +599,7 @@ Son 60 guiones, formato `schema` (en la nube, `json_object`), modo directo y el 
 - **Tiempos:** Qwen Q4_0-imat tardó en promedio 12,7 s y 137 tokens por turno en `llama-server` en el M3. En EXAONE no se guardó ese dato.
 
 **Hallazgos:**
-- **En EXAONE, la cuantización no es lo que limita la calidad pedagógica.** F16 (0,409), Q6_K (0,425), Q5_K_M-imat (0,384) y Q4_K_M-imat (0,410) puntúan casi igual. El límite es el tamaño del modelo, no los bits. Lo mismo indica la KLD baja de Qwen.
+- **En EXAONE, la cuantización no es lo que limita la calidad pedagógica** (pero ver el matiz con Qwen F16 en la Parte I, §5.2). F16 (0,409), Q6_K (0,425), Q5_K_M-imat (0,384) y Q4_K_M-imat (0,410) puntúan casi igual. El límite es el tamaño del modelo, no los bits. Lo mismo indica la KLD baja de Qwen.
 - **Los dos SLM están muy por debajo de la nube** (0,38–0,44 contra 0,709). Lo que más falla es validar bien las respuestas del estudiante (31–39 % contra 77 %), la aritmética de las pistas (37–55 % contra 90 %) y cerrar cuando el estudiante acierta (5–26 % contra 68 %).
 - **La decodificación restringida al esquema es imprescindible.** Con `schema`, ninguna variante produjo JSON inválido (0 de 169 turnos en todas). Sin ella, EXAONE falló en el 100 % de los turnos.
 - **Qwen3.5-2B Q4_0-imat obtiene el mejor score de los modelos locales (0,436).** Con gpt-5-mini, la ventaja sobre EXAONE en cada criterio es menor que con GPT-5. La diferencia en el score es pequeña (0,436 contra 0,425 de EXAONE Q6_K) y se basa en 60 conversaciones.
@@ -255,7 +612,7 @@ Son 60 guiones, formato `schema` (en la nube, `json_object`), modo directo y el 
 
 **Por qué**, según los hallazgos:
 1. **Calidad pedagógica:** es el mejor score entre los modelos locales, con 0 % de formato inválido. En la serie anterior la ventaja era pequeña (0,436 contra 0,425 de EXAONE Q6_K). En las condiciones de la app, con RAG, es clara: 0,470 contra 0,337 (ver la sección del 2026-12-27).
-2. **Resistencia a la cuantización:** a 4 bits se aleja de su F16 tan poco como EXAONE a 6 bits (KLD 0,047 contra 0,046). Bajar a 4 bits no le cuesta calidad apreciable.
+2. **Resistencia a la cuantización:** a 4 bits se aleja de su F16 tan poco como EXAONE a 6 bits (KLD 0,047 contra 0,046). En calidad pedagógica, bajar a 4 bits sí cuesta sin RAG (−0,085 frente a F16), pero no con RAG (+0,003). Ver la discusión en la Parte I, §5.1 y §5.3.
 3. **Velocidad:** es la variante de Qwen más rápida en CPU, tanto al procesar el prompt (151 tok/s, que importa por el system prompt de unos 1300 tokens) como al generar (19 tok/s).
 4. **Tamaño:** 1,20 GB, la menor de las variantes de Qwen. EXAONE a 4 bits pesa menos (0,78–0,81 GB), pero con mucha más pérdida.
 5. **Licencia:** Apache 2.0 permite usarlo en una app distribuida. La licencia de EXAONE es no comercial.
@@ -476,7 +833,7 @@ Cómo se calcularon los tiempos: tokens del prompt / velocidad de procesar, más
 
 **Conclusión: el peso de Qwen es aceptable.** A cambio de unos 450 MiB más de memoria, da respuestas igual o más rápidas, mejor calidad pedagógica y una licencia que permite publicar la app. EXAONE solo conviene si el teléfono objetivo no tiene memoria para un modelo de 1,7 GB.
 
-**Requisito que impone:** unos 1,7 GB libres solo para el modelo, más la app, el RAG (8,7 MB en `assets/rag/`, más lo que ocupen sus datos al cargarse) y el sistema operativo. Como orientación general, sin medir: en teléfonos de 6 GB de RAM o más debería funcionar holgado; en teléfonos de 4 GB queda justo, y el sistema podría cerrar la app en segundo plano. Hay que confirmarlo en dispositivos reales.
+**Requisito que impone:** unos 1,7 GB libres solo para el modelo, más la app, el RAG y el sistema operativo. El RAG ocupa unos 68 MB en disco (ONNX de e5 58,5 MB, `lumi_rag.db` 5,6 MB y `tokenizer.json` 3,5 MB). La memoria de la sesión ONNX, que corre junto al SLM, no se midió. *(Corregido el 2026-12-27: antes decía 8,7 MB, que no contaba el ONNX.)* Como orientación general, sin medir: en teléfonos de 6 GB de RAM o más debería funcionar holgado; en teléfonos de 4 GB queda justo, y el sistema podría cerrar la app en segundo plano. Hay que confirmarlo en dispositivos reales.
 
 **Cómo optimizar más, sin cambiar de modelo:**
 1. **Guardar en caché el system prompt.** El system prompt es igual en todas las conversaciones; solo cambia la línea `DATOS DEL ESTUDIANTE`, que va al final. Si la app procesa ese prefijo una vez y guarda el estado (llama.cpp permite guardar y cargar el estado del contexto), el primer turno pasa de unos 27 s a unos 13 s, como los demás.
@@ -511,6 +868,6 @@ Los modelos, la imatrix y los `.kld` viven en `work/` y no se versionan (`.gitig
 - [ ] Repetir la evaluación con más guiones (o varias semillas) para que el efecto del RAG sea significativo por sí solo.
 - [ ] Agregar el grado del estudiante a los guiones, para evaluar el RAG con la penalización por grado, como en la app.
 - [ ] Estimar los estados `correcto` e `incorrecto`: hoy, cerca de la mitad de los turnos quedan sin referencia.
-- [ ] Hacer commit de los resultados del 2026-11-13 (logs del servidor, guiones y juez de EXAONE F16 y Q4_K_M-imat).
+- [x] Hacer commit de los resultados del 2026-11-13 (`e6a4deb`). La recalificación con gpt-5-mini está en `33e24d9`.
 - [ ] Medir carga, memoria y velocidad de Qwen3.5-2B Q4_0-imat en un teléfono Android y en un iPhone.
 - [ ] Crear el motor local en la app (`crearMotor('local')`) con este GGUF y repetir la evaluación pedagógica con el RAG en modo pares.
