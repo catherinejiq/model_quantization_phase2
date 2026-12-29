@@ -26,7 +26,7 @@ NAME="exaone4-1.2b"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PROJ="$(cd "$HERE/../.." && pwd)"                  # lumi_project/
 CALIB_JSON="${CALIB_JSON:-$PROJ/calibracion_corregido.json}"
-DART="$PROJ/flutter_app/lib/data/services/tutor/nube_engine.dart"
+DART="$PROJ/flutter_app/lib/data/services/tutor/motor_tutor_base.dart"
 RENDER_V="v3"                     # versión del renderizado (ver prepare_data)
 
 WORK="$HERE/work"                 # todo lo pesado vive aquí (está en .gitignore)
@@ -140,7 +140,7 @@ from collections import defaultdict
 from transformers import AutoTokenizer
 
 calib, dart, hf, dst, render_v = sys.argv[1], sys.argv[2], sys.argv[3], pathlib.Path(sys.argv[4]), sys.argv[5]
-prompt = re.search(r"_systemPrompt = '''(.*?)''';", open(dart, encoding="utf-8").read(), re.S).group(1)
+prompt = re.search(r"systemPrompt = '''(.*?)''';", open(dart, encoding="utf-8").read(), re.S).group(1)
 todas = json.load(open(calib, encoding="utf-8"))
 convs = [c for c in todas if c.get("messages") and not c.get("invalidos")]
 print(f"{len(todas)} conversaciones en el archivo · {len(convs)} válidas")

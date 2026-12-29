@@ -231,6 +231,7 @@ En EXAONE, F16 y las variantes cuantizadas empatan (0,38–0,43).
 
 - **Tokens:** el primer turno tiene 1716 tokens en Qwen y 2113 en EXAONE. El tokenizador de Qwen parte el español en un 19 % menos de tokens.
 - **Crecimiento de la caché:** por cada 1000 tokens de conversación, la caché de Qwen crece unos 12 MiB y la de EXAONE unos 60 MiB.
+- **Advertencia sobre los tiempos (2026-12-28).** Los tiempos de los turnos siguientes de la tabla son un cálculo que supone que el modelo reutiliza el contexto ya procesado. En la app, con el paquete llamadart, eso se cumple en EXAONE pero **no en Qwen3.5**, por sus capas recurrentes: sin ayuda, cada turno reprocesa todo el prompt (16,6 a 19,7 s medidos). Guardando el estado del prompt del sistema y cargándolo antes de cada turno, el turno baja a 7,4–8,9 s. El detalle está en la bitácora de Flutter, §4.5.
 
 ## 5. Discusión
 
@@ -301,6 +302,7 @@ El costo es memoria de pesos: unos 450 MiB más que EXAONE a 4 bits. En la elecc
    - su licencia (Apache 2.0) permite publicar la app.
 
    El RAG es parte de la decisión: sin él, convendría una variante de más bits.
+6. **Dispositivo objetivo** (decidido el 2026-12-28): teléfonos de gama media-baja (unos 4 GB de RAM) en adelante. Ahí los ~1,7 GB de Qwen quedan justos, así que la app tendrá un motor híbrido que use la nube cuando el teléfono no tenga memoria suficiente (ver la bitácora de Flutter). La gama muy baja queda fuera del alcance.
 
 ## 8. Hallazgos citables
 
@@ -887,7 +889,7 @@ Cómo se calcularon los tiempos: tokens del prompt / velocidad de procesar, más
 **Requisito que impone:** unos 1,7 GB libres solo para el modelo, más la app, el RAG y el sistema operativo. El RAG ocupa unos 68 MB en disco (ONNX de e5 58,5 MB, `lumi_rag.db` 5,6 MB y `tokenizer.json` 3,5 MB). La memoria de la sesión ONNX, que corre junto al SLM, no se midió. *(Corregido el 2026-12-27: antes decía 8,7 MB, que no contaba el ONNX.)* Como orientación general, sin medir: en teléfonos de 6 GB de RAM o más debería funcionar holgado; en teléfonos de 4 GB queda justo, y el sistema podría cerrar la app en segundo plano. Hay que confirmarlo en dispositivos reales.
 
 **Cómo optimizar más, sin cambiar de modelo:**
-1. **Guardar en caché el system prompt.** El system prompt es igual en todas las conversaciones; solo cambia la línea `DATOS DEL ESTUDIANTE`, que va al final. Si la app procesa ese prefijo una vez y guarda el estado (llama.cpp permite guardar y cargar el estado del contexto), el primer turno pasa de unos 27 s a unos 13 s, como los demás.
+1. **Guardar en caché el system prompt** (implementado en la app el 2026-12-28; ver la bitácora de Flutter, §4.5). El system prompt es igual en todas las conversaciones; solo cambia la línea `DATOS DEL ESTUDIANTE`, que va al final. Si la app procesa ese prefijo una vez y guarda el estado (llama.cpp permite guardar y cargar el estado del contexto), el primer turno pasa de unos 27 s a unos 13 s, como los demás.
 2. **Mostrar la respuesta mientras se genera.** La mayor parte del tiempo de cada turno es generación (unos 11 s para 140 tokens). Mostrar el texto de `guia` a medida que se genera reduce la espera que percibe el estudiante.
 3. **Reducir el contexto si hace falta memoria.** Con 2048 tokens en vez de 4096 se ahorran unos 24 MiB de caché en Qwen; con EXAONE serían 120 MiB. En Qwen sirve de poco, porque su caché ya es pequeña.
 4. **Probar sin repack (`--no-repack`).** Podría acercar la memoria de los pesos al tamaño del archivo (en Qwen la diferencia es de unos 390 MiB), a cambio de procesar el prompt más lento. No se midió.
