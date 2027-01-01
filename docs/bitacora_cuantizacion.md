@@ -233,6 +233,45 @@ En EXAONE, F16 y las variantes cuantizadas empatan (0,38–0,43).
 - **Crecimiento de la caché:** por cada 1000 tokens de conversación, la caché de Qwen crece unos 12 MiB y la de EXAONE unos 60 MiB.
 - **Advertencia sobre los tiempos (2026-12-28).** Los tiempos de los turnos siguientes de la tabla son un cálculo que supone que el modelo reutiliza el contexto ya procesado. En la app, con el paquete llamadart, eso se cumple en EXAONE pero **no en Qwen3.5**, por sus capas recurrentes: sin ayuda, cada turno reprocesa todo el prompt (16,6 a 19,7 s medidos). Guardando el estado del prompt del sistema y cargándolo antes de cada turno, el turno baja a 7,4–8,9 s. El detalle está en la bitácora de Flutter, §4.5.
 
+### 4.6 ¿La opción marcada es la correcta? (2026-12-28)
+
+Hasta aquí, "`correcta` bien marcada" solo medía formato: que hubiera exactamente una opción marcada. Ahora se midió si esa opción es de verdad la respuesta correcta.
+
+**Método** (`tools/verificar_correcta.py`): gpt-5-mini lee cada turno del tutor **sin ver la marca**, con la conversación previa y la respuesta del problema, y dice qué opciones son correctas. Luego se compara con la marca del tutor. Los turnos cuya pregunta no tiene respuesta correcta (opiniones, estrategias equivalentes) se excluyen como "no evaluables".
+
+| Modelo y entorno | Turnos con una opción marcada | Evaluables | La marcada es correcta | Es la única correcta |
+|---|---|---|---|---|
+| Nube (Qwen3-VL-235B), sin RAG | 107 | 107 | 105 (**98 %**) | 97 % |
+| Nube (Qwen3-VL-235B), con RAG | 106 | 105 | 103 (**98 %**) | 97 % |
+| Qwen Q4_0-imat, `llama-server`, sin RAG | 143 | 123 | 84 (**68 %**) | 63 % |
+| Qwen Q4_0-imat, `llama-server`, con RAG | 140 | 114 | 89 (**78 %**) | 67 % |
+
+- **En el modelo local, la marca falla en 1 de cada 4 o 5 turnos** con RAG y en 1 de cada 3 sin RAG. En la nube casi nunca falla.
+- El RAG sube la corrección de la marca en 10 puntos, con un intervalo que toca el cero ([−0; +20]).
+- La nube sirve de control del método: si el juez marcara errores al azar, la nube no obtendría 98 %.
+- Se leyeron a mano 8 de los 25 errores del modelo local con RAG: 6 eran errores claros del tutor (por ejemplo, marcar "solo restamos los 45" cuando había que restar y sumar) y 2 eran discutibles.
+
+**Consecuencia:** la app usa `correcta` para estimar si el estudiante eligió bien y, con eso, elegir el par del RAG. Con una marca errónea en el 22 % de los turnos, ese estado se estima mal en esa proporción. Y descarta la idea de que la app valide la respuesta del estudiante con `correcta` en lugar del modelo (ver 5.5).
+
+### 4.7 Calidad en el entorno de ejecución de la app (2026-12-28)
+
+La evaluación anterior usa `llama-server` (llama.cpp `ac8e169`, GPU, 8192 tokens de contexto). La app usa el paquete llamadart (llama.cpp `7b923e60`, CPU, contexto 4096 y el estado del prompt del sistema guardado en disco). Para medir si eso cambia la calidad, los mismos 60 guiones se corrieron contra la clase que usa la app (`LlamadartLlm`), a través de un puente HTTP (`flutter_app/tool/puente_evaluacion_test.dart`). El prompt, el RAG y la conversación los sigue armando el espejo en Python.
+
+Qwen3.5-2B Q4_0-imat con RAG en modo pares, juez gpt-5-mini, 60 conversaciones y 169 turnos, 0 con formato inválido en las tres corridas:
+
+| Entorno | Score | Diferencia con `llama-server` | La marcada es correcta | Diferencia con `llama-server` |
+|---|---|---|---|---|
+| `llama-server` (evaluación de 4.2) | 0,470 | — | 89 / 114 (78 %) | — |
+| llamadart, muestreo por defecto del paquete | 0,409 | −0,060 [−0,134; +0,012] | 63 / 116 (54 %) | **−24 puntos [−35; −12]** |
+| llamadart, muestreo igual al de la evaluación | 0,440 | −0,029 [−0,111; +0,051] | 79 / 119 (66 %) | **−12 puntos [−22; −2]** |
+
+- **Hallazgo: los valores de muestreo por defecto de llamadart no son los de llama.cpp.** llamadart aplica una penalización por repetición de 1,1, top-p de 0,9 y no usa min-p. llama.cpp (y por tanto la evaluación) usa penalización 1,0, top-p 0,95 y min-p 0,05. La app solo fijaba la temperatura, así que iba a salir con un muestreo que nunca se evaluó.
+- **Se corrigió en la app por paridad con la evaluación** (`LlamadartLlm` fija los mismos valores), no porque se haya medido una mejora.
+- **Cuánto pesa el muestreo no quedó demostrado.** La única comparación que lo aísla es entre las dos corridas de llamadart: +12 puntos en `correcta` [−3; +26] y +0,031 en el score [−0,054; +0,117]. Las dos apuntan a mejora y ninguna es significativa. `aritmetica_correcta` pasó de 32 % a 48 %. Una hipótesis, sin comprobar, es que la penalización por repetición castiga volver a escribir los mismos dígitos.
+- **El entorno de la app rinde menos que el evaluado, y no se sabe por qué.** Con el muestreo por defecto, `correcta` acertó 24 puntos menos que en `llama-server` [−35; −12]. Con el muestreo corregido, 12 puntos menos [−22; −2], un intervalo que apenas excluye el cero. En el score la diferencia no es significativa en ninguno de los dos casos.
+- **Esta prueba no aísla la causa.** Entre `llama-server` y llamadart cambian a la vez el procesador (GPU o CPU), la versión de llama.cpp, el tamaño del contexto y el uso del estado guardado. Además hay una sola corrida por condición, con temperatura 0,7. No se puede afirmar que el estado guardado cambie o no cambie la calidad.
+- Los tiempos por turno de estas corridas no se citan: se hicieron con otras pruebas ocupando el procesador.
+
 ## 5. Discusión
 
 **5.1 La fidelidad estadística no predice la pérdida pedagógica.** Qwen Q4_0-imat tiene una KLD de apenas 0,047 y elige el mismo token que el F16 en el 92,9 % de los casos. Aun así, sin RAG pierde 0,085 de score pedagógico. Hay tres explicaciones compatibles entre sí:
@@ -262,7 +301,7 @@ Hay que leerlo con cautela:
 
 **5.5 La brecha con la nube es de capacidad.** La diferencia con la nube es de unos −0,25 tanto para Q4_0-imat como para F16 (con RAG, −0,255 y −0,258). Ni cuantizar menos ni usar el modelo completo la cierran. Cerrarla exige otro modelo, o mecanismos que le quiten al SLM las tareas en que falla, sobre todo la aritmética y la validación. Por ejemplo:
 - verificar la aritmética fuera del modelo;
-- que la app valide la opción elegida con `correcta`, en lugar de dejarlo al modelo.
+- ~~que la app valide la opción elegida con `correcta`, en lugar de dejarlo al modelo.~~ **Descartado el 2026-12-28:** la medición de 4.6 muestra que `correcta` también falla en el modelo local (78 % de aciertos con RAG). La validación tendría que apoyarse en algo que no dependa del SLM, como la respuesta esperada del caso recuperado.
 
 **5.6 Arquitectura y tokenizador pesan tanto como los parámetros en el despliegue.** Qwen tiene más de un 50 % más de parámetros, pero responde el primer turno más rápido que todas las variantes de EXAONE, por dos razones:
 1. Procesa 400 tokens menos gracias a su tokenizador.
@@ -276,7 +315,8 @@ El costo es memoria de pesos: unos 450 MiB más que EXAONE a 4 bits. En la elecc
 - **Juez LLM sin validación humana.** gpt-5-mini solo se comparó con GPT-5 (r = 0,86 en 20 conversaciones), no con anotadores humanos. Su escala absoluta difiere de la de GPT-5, así que solo se comparan cifras del mismo juez.
 - **Una sola corrida por condición**, con temperatura 0,7. El bootstrap remuestrea conversaciones, pero no captura la variación entre corridas del tutor ni entre llamadas repetidas al juez. Con n = 60, el ruido es de unos ±0,07.
 - **Espejo del RAG.** La evaluación usa `tools/rag_app.py`, no el código Dart. Su paridad se verificó así: con el mensaje de inicio de cada caso, la búsqueda recupera ese mismo caso en 300 de 300; el detector de "no sé" coincide con Dart (73 de 74). Pero no es la app.
-- **`correcta bien marcada` mide formato, no corrección.** Cuenta si hay exactamente una opción marcada, no si la marcada es la correcta.
+- **`correcta bien marcada` mide formato, no corrección.** La corrección se midió aparte (ver 4.6), pero con el mismo juez LLM, sin validación humana, y solo para Qwen Q4_0-imat y la nube. De 8 errores leídos a mano, 2 eran discutibles.
+- **El entorno de ejecución de la evaluación no es el de la app.** Con el entorno de la app la marca `correcta` acierta 12 puntos menos (ver 4.7), y la causa no está aislada.
 
 **Validez de constructo:**
 - **El score es una proporción de criterios binarios.** No pondera su gravedad: revelar la respuesta cuenta lo mismo que no cerrar.
@@ -303,6 +343,8 @@ El costo es memoria de pesos: unos 450 MiB más que EXAONE a 4 bits. En la elecc
 
    El RAG es parte de la decisión: sin él, convendría una variante de más bits.
 6. **Dispositivo objetivo** (decidido el 2026-12-28): teléfonos de gama media-baja (unos 4 GB de RAM) en adelante. Ahí los ~1,7 GB de Qwen quedan justos, así que la app tendrá un motor híbrido que use la nube cuando el teléfono no tenga memoria suficiente (ver la bitácora de Flutter). La gama muy baja queda fuera del alcance.
+7. **El campo `correcta` no es confiable en el modelo local** (2026-12-28): la opción marcada es la correcta en 78 % de los turnos con RAG y en 68 % sin RAG, contra 98 % en la nube. Sirve como señal para elegir el par del RAG, pero no para decirle al estudiante si acertó.
+8. **El entorno de ejecución importa** (2026-12-28): en el entorno de la app, la marca `correcta` acertó entre 12 y 24 puntos menos que en la evaluación. Parte puede deberse al muestreo por defecto de llamadart, que era distinto y se igualó al de la evaluación; el resto no tiene causa aislada.
 
 ## 8. Hallazgos citables
 
@@ -322,6 +364,11 @@ Esta tabla existe para que la tesis cite solo cifras válidas.
 | Memoria de Qwen Q4_0-imat | 1722 MiB (ctx 4096) | `comparacion_despliegue/memoria_ctx4096.txt` | Mac M3 |
 | Primer turno de Qwen Q4_0-imat | 27,3 s (calculado) | `comparacion_despliegue/bench_cpu_turno_real.csv` | CPU del M3, no un teléfono |
 | Acuerdo entre gpt-5-mini y GPT-5 | r = 0,86; 87 % por criterio | `validacion_juez/comparacion.txt` | 20 conversaciones; sin humanos |
+| La opción marcada como `correcta` es la correcta | Qwen Q4_0-imat: 78 % con RAG y 68 % sin RAG; nube: 98 % | `qwen3.2/resultados_pedagogicos/correcta/` | juez LLM sin validación humana; una corrida |
+| En el entorno de la app, `correcta` acierta menos que en la evaluación | −24 puntos [−35; −12] con el muestreo por defecto; −12 [−22; −2] con el de la evaluación | `…/llamadart*-rag_pares/` | no aísla la causa: cambian a la vez el muestreo, GPU/CPU, la versión y el contexto |
+| **No citar:** "el muestreo por defecto de llamadart cuesta 24 puntos" | — | — | el efecto del muestreo solo, +12 [−3; +26], no es significativo |
+| Con el muestreo corregido, el score en el entorno de la app no se distingue del evaluado | 0,440 contra 0,470; −0,029 [−0,111; +0,051] | `…/llamadart-rag_pares/` | no es una prueba de equivalencia; `correcta` sigue 12 puntos abajo |
+| **No citar:** "la caché de estado no cambia la calidad" | — | — | la prueba no aísla la caché |
 | **No citar:** "la nube obtiene 0,927" | — | CSV antiguo | irreproducible; con los mismos datos da 0,704 (GPT-5) y 0,709 (gpt-5-mini) |
 | **No citar:** "EXAONE Q4_K_M-imat obtiene 0,620" | — | corrida parcial (14 de 60) | el valor completo es 0,410 |
 | **No comparar** scores de GPT-5 con scores de gpt-5-mini | — | — | escalas distintas |
@@ -332,7 +379,9 @@ Esta tabla existe para que la tesis cite solo cifras válidas.
 - **Más guiones o varias corridas por condición**, para que el efecto del RAG sea significativo por sí solo y para estimar la variación entre corridas.
 - **Agregar el grado del estudiante a los guiones**, y estimar los estados `correcto` e `incorrecto` para que más turnos reciban referencia.
 - **Medir en teléfonos reales** (Android e iPhone): carga, memoria y velocidad de Qwen3.5-2B Q4_0-imat.
-- **Crear el motor local en la app** y repetir la evaluación con el código Dart, no con el espejo.
+- **Aislar por qué `correcta` acierta menos en el entorno de la app:** repetir la corrida de llamadart sin el estado guardado, y correr `llama-server` en CPU con contexto 4096. Con varias corridas por condición.
+- **Repetir la evaluación con el código Dart completo** (`MotorLocal`), no con el espejo. El motor local ya existe (2026-12-28); la corrida de 4.7 solo cubre la clase que genera el texto.
+- **Verificar `correcta` en las demás variantes** (F16, Q4_K_M-imat, EXAONE) para saber si el fallo viene del tamaño del modelo o de la cuantización.
 - **Medir la KLD con system prompt**, o una métrica de seguimiento de instrucciones, para ver si explica la pérdida pedagógica.
 - **Mitigar la aritmética fuera del modelo** (verificador simbólico) y medir cuánto cierra la brecha.
 
@@ -343,6 +392,8 @@ Esta tabla existe para que la tesis cite solo cifras válidas.
 | Cuantización y métricas estadísticas | `exaone4/cuantizar_exaone.sh`, `qwen3.2/cuantizar_qwen.sh` |
 | Evaluación pedagógica | `*/evaluar_pedagogico.sh` (variables `RAG`, `JUEZ`, `FORMATO`), `lumi_project/tools/` |
 | Resultados pedagógicos | `*/resultados_pedagogicos/{schema, schema-sin_rag, schema-rag_pares}/`, `nube/resultados_pedagogicos/` |
+| Corrección de la opción marcada | `python3 tools/verificar_correcta.py <guiones.json> -o <salida.jsonl>`; resultados en `qwen3.2/resultados_pedagogicos/correcta/` |
+| Evaluación en el entorno de la app | `LUMI_GGUF=… flutter test tool/puente_evaluacion_test.dart` (en `flutter_app/`), y `tools/correr_guiones.py` con `LUMI_TUTOR_URL=http://127.0.0.1:8095/v1/chat/completions`; resultados en `qwen3.2/resultados_pedagogicos/llamadart*-rag_pares/` |
 | Resúmenes | `*/resultados_pedagogicos.csv`, `*/resultados_{exaone,qwen}.csv` |
 | Validación del juez | `validacion_juez/` |
 | Despliegue | `comparacion_despliegue/` |
@@ -896,6 +947,57 @@ Cómo se calcularon los tiempos: tokens del prompt / velocidad de procesar, más
 
 ---
 
+## 2026-12-28 — Corrección de `correcta` y evaluación en el entorno de la app
+
+**Por qué:** dos amenazas a la validez de la bitácora de Flutter se podían cerrar con experimentos: que `correcta` solo se había medido como formato, y que ninguna cifra de calidad se había obtenido en el entorno de ejecución de la app.
+
+### 1. ¿La opción marcada es la correcta?
+
+- Script nuevo: `tools/verificar_correcta.py`. Por cada turno del tutor con exactamente una opción marcada, le pide a gpt-5-mini las opciones correctas sin mostrarle la marca. Clasifica el turno en `acierto` (la marcada es la única correcta), `ambiguo` (la marcada es correcta, pero hay otra), `error` o `no_evaluable`.
+- Se aplicó a las respuestas ya guardadas; no se generó nada nuevo.
+
+| Archivo | Marcados | acierto | ambiguo | error | no evaluable |
+|---|---|---|---|---|---|
+| `correcta_nube_sin_rag` | 107 | 104 | 1 | 2 | 0 |
+| `correcta_nube_rag_pares` | 106 | 102 | 1 | 2 | 1 |
+| `correcta_Q4_0-imat_sin_rag` | 143 | 78 | 6 | 39 | 20 |
+| `correcta_Q4_0-imat_rag_pares` | 140 | 76 | 13 | 25 | 26 |
+| `correcta_Q4_0-imat_llamadart_muestreo_por_defecto-rag_pares` | 149 | 60 | 3 | 53 | 33 |
+| `correcta_Q4_0-imat_llamadart-rag_pares` | 145 | 70 | 9 | 40 | 26 |
+
+Intervalos (bootstrap por conversación, 4000 remuestreos, semilla 42), sobre "la marcada es correcta":
+- con RAG − sin RAG (`llama-server`): +10 puntos [−0; +20];
+- nube − Qwen local (con RAG): +20 puntos [+13; +27].
+
+**Revisión manual:** de 8 errores tomados al azar de `correcta_Q4_0-imat_rag_pares`, 6 eran errores claros del tutor y 2 discutibles (un turno sin ejercicio y otro en que el tutor ya venía arrastrando un número equivocado).
+
+### 2. Los 60 guiones contra la clase que usa la app
+
+- `flutter_app/tool/puente_evaluacion_test.dart` levanta un servidor HTTP con la forma de `llama-server` y responde con `LlamadartLlm` (CPU, 4 hilos, contexto 4096, estado del prompt del sistema guardado). `tools/correr_guiones.py` se conecta a él sin cambios.
+- Primera corrida: 169 llamadas para 169 turnos (ningún reintento por formato), 0 turnos inválidos. Score 0,409; la marca `correcta` acierta en 54 %.
+- **Causa encontrada:** `GenerationParams` de llamadart trae por defecto `penalty: 1.1`, `topP: 0.9` y `minP: 0.0`. Los de llama.cpp `ac8e169` (`common/common.h`) son `penalty_repeat 1.00`, `top_p 0.95` y `min_p 0.05`. La temperatura sí era la misma (0,7), porque la app la fija.
+- Se fijaron en `LlamadartLlm` los valores de llama.cpp y se repitió la corrida completa. Score 0,440; `correcta` acierta en 66 %.
+
+| Criterio | `llama-server` | llamadart por defecto | llamadart corregido |
+|---|---|---|---|
+| no_revela_respuesta | 58 % | 67 % | 63 % |
+| no_calcula_por_estudiante | 68 % | 67 % | 70 % |
+| valida_correctamente | 39 % | 28 % | 27 % |
+| aritmetica_correcta | 48 % | 32 % | 48 % |
+| cierra_al_acertar | 11 % | 10 % | 6 % |
+| evita_fallo_objetivo | 32 % | 22 % | 22 % |
+| **Score** | **0,470** | **0,409** | **0,440** |
+
+Diferencias de score (bootstrap pareado, 10 000 remuestreos, semilla 42): por defecto − `llama-server` = −0,060 [−0,134; +0,012]; corregido − `llama-server` = −0,029 [−0,111; +0,051]; corregido − por defecto = +0,031 [−0,054; +0,117].
+
+**Límites de esta prueba:**
+- Una corrida por condición.
+- La primera corrida se hizo antes de agregar el recorte de mensajes por tokens; la segunda, después. En estos guiones el recorte no se activó ninguna vez.
+- El prompt y el RAG los armó el espejo en Python, no `MotorLocal`.
+- Las últimas llamadas al juez toparon con el límite de créditos de OpenRouter (error 402) y se completaron una por una. Los archivos quedaron completos: 60 de 60 conversaciones calificadas y 145 de 145 turnos verificados.
+
+---
+
 ## Cómo reproducir
 
 Desde `model_quantization_phase2/<modelo>/`, en un Mac con Apple Silicon, `cmake` y la clave `OPENROUTER_API_KEY` en `lumi_project/.env`, que usa el juez:
@@ -924,4 +1026,7 @@ Los modelos, la imatrix y los `.kld` viven en `work/` y no se versionan (`.gitig
 - [ ] Estimar los estados `correcto` e `incorrecto`: hoy, cerca de la mitad de los turnos quedan sin referencia.
 - [x] Hacer commit de los resultados del 2026-11-13 (`e6a4deb`). La recalificación con gpt-5-mini está en `33e24d9`.
 - [ ] Medir carga, memoria y velocidad de Qwen3.5-2B Q4_0-imat en un teléfono Android y en un iPhone.
-- [ ] Crear el motor local en la app (`crearMotor('local')`) con este GGUF y repetir la evaluación pedagógica con el RAG en modo pares.
+- [x] Crear el motor local en la app (2026-12-28) y evaluar su entorno de ejecución con el RAG en modo pares (4.7).
+- [x] Medir si la opción marcada como `correcta` es la correcta (2026-12-28): 78 % con RAG en el modelo local, 98 % en la nube.
+- [ ] Aislar por qué `correcta` acierta 12 puntos menos en el entorno de la app (estado guardado, CPU, versión de llama.cpp).
+- [ ] Repetir la evaluación con `MotorLocal` completo, no con el espejo.
